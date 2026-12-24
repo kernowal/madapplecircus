@@ -1,0 +1,10 @@
+{
+  "name": "madapplecircus",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
