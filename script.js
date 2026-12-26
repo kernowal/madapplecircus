@@ -212,17 +212,13 @@ contactForm.addEventListener("submit", async e => {
   }
 });
 
-/* ---------- Cookie banner ---------- */
+/* ---------- Cookie banner (first shown by the inline script in index.html) ---------- */
 const banner = document.getElementById("cookie-banner");
 
 // Keeps the logo and social icons clear of the banner, whatever its height
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--banner-height", `${banner.offsetHeight}px`);
 }).observe(banner);
-
-function cookiesAccepted() {
-  return localStorage.getItem("cookieChoice") === "accepted";
-}
 
 function showBanner() {
   banner.style.display = "flex";
@@ -249,21 +245,5 @@ function saveCookieChoice(accepted) {
 
 document.getElementById("cookie-accept").addEventListener("click", () => saveCookieChoice(true));
 document.getElementById("cookie-decline").addEventListener("click", () => saveCookieChoice(false));
-
-// Only called after consent
-function loadGA() {
-  const gaScript = document.createElement("script");
-  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-076LPQ12GX";
-  gaScript.async = true;
-  document.head.appendChild(gaScript);
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-076LPQ12GX");
-}
-
-// The banner itself is shown by the inline script in index.html
-if (cookiesAccepted()) loadGA();
 
 showSectionFromUrl();
