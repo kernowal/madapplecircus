@@ -3,19 +3,35 @@ const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbykaB4Bjp5bvaU
 const CONTACT_AUTH_KEY = "5d4900c6b40444859cd06e71d1aee32f";
 // Cloudflare Turnstile site key (public). The CAPTCHA is switched off while this is empty.
 const TURNSTILE_SITE_KEY = "";
+const BANDSINTOWN_ARTIST = "id_1832686";
+// Optional: the data-app-id value from the widget code in Bandsintown for Artists
+const BANDSINTOWN_APP_ID = "";
 
 /* ---------- Sections ---------- */
 const sections = document.querySelectorAll(".section");
-const LINKABLE_SECTIONS = ["home", "contact"]; // sections a #link can open
+const home = document.getElementById("home");
+const socialLinks = document.querySelector("footer");
+const LINKABLE_SECTIONS = ["home", "gigs", "contact"]; // sections a #link can open
 
 function showSection(id) {
   const target = LINKABLE_SECTIONS.includes(id) ? id : "home";
   sections.forEach(section => section.classList.toggle("hidden", section.id !== target));
+  home.inert = socialLinks.inert = false;
   if (target === "contact") loadCaptcha();
+  if (target === "gigs" && cookiesAccepted()) loadGigs();
+  return target;
 }
 
 function showSectionFromUrl() {
-  showSection(window.location.hash.substring(1));
+  const id = window.location.hash.substring(1);
+  showSection(id);
+  if (id === "cookie-settings") showBanner();
+}
+
+// Moves keyboard and screen reader users to whatever has just opened
+function focusSection(id) {
+  const heading = document.querySelector(`#${id} h2`);
+  (heading || burger).focus();
 }
 
 function closeSection(id) {
@@ -26,13 +42,20 @@ function closeSection(id) {
   }
   showSection("home");
   if (window.location.hash !== "#home") history.pushState(null, "", "#home");
+  focusSection("home");
 }
 
-document.querySelectorAll('.nav-btn[href^="#"]').forEach(link => {
+document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", e => {
     e.preventDefault();
     const hash = link.getAttribute("href");
-    showSection(hash.substring(1));
+    setMenu(false);
+    if (hash === "#cookie-settings") {
+      showBanner();
+      document.getElementById("cookie-decline").focus();
+      return;
+    }
+    focusSection(showSection(hash.substring(1)));
     if (window.location.hash !== hash) history.pushState(null, "", hash);
   });
 });
@@ -42,16 +65,64 @@ document.querySelectorAll("[data-close]").forEach(button => {
 });
 
 window.addEventListener("popstate", showSectionFromUrl);
+window.addEventListener("hashchange", showSectionFromUrl);
 
 /* ---------- Menu ---------- */
 const burger = document.getElementById("burger");
+const sidenav = document.getElementById("sidenav");
 
-burger.addEventListener("click", () => {
-  const isOpen = document.getElementById("sidenav").classList.toggle("open");
-  burger.classList.toggle("open", isOpen);
-  document.getElementById("mac-logo").classList.toggle("nav-open", isOpen);
-  burger.setAttribute("aria-expanded", isOpen);
+function setMenu(open) {
+  sidenav.classList.toggle("open", open);
+  burger.classList.toggle("open", open);
+  document.getElementById("hero").classList.toggle("nav-open", open);
+  burger.setAttribute("aria-expanded", open);
+}
+
+burger.addEventListener("click", () => setMenu(!sidenav.classList.contains("open")));
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (sidenav.classList.contains("open")) {
+    setMenu(false);
+    burger.focus();
+    return;
+  }
+  // Not the contact form: a stray key press shouldn't wipe a half-written message
+  const open = document.querySelector("#thank-you-modal:not(.hidden), #gigs:not(.hidden)");
+  if (open) closeSection(open.id);
 });
+
+/* ---------- Gigs (Bandsintown widget) ---------- */
+let gigsRequested = false;
+
+function loadGigs() {
+  if (gigsRequested) return;
+  gigsRequested = true;
+  document.getElementById("gigs-consent").hidden = true;
+
+  const widget = document.createElement("a");
+  widget.className = "bit-widget-initializer";
+  Object.assign(widget.dataset, {
+    artistName: BANDSINTOWN_ARTIST,
+    displayPastDates: "false",
+    autoStyle: "false",
+    font: "League Gothic",
+    textColor: "#FFFFFF",
+    linkColor: "#E89D02",
+    backgroundColor: "rgba(0,0,0,0.6)",
+    separatorColor: "#6BCCC1"
+  });
+  if (BANDSINTOWN_APP_ID) widget.dataset.appId = BANDSINTOWN_APP_ID;
+  document.getElementById("gigs-widget").append(widget);
+
+  const script = document.createElement("script");
+  script.src = "https://widgetv3.bandsintown.com/main.min.js";
+  script.charset = "utf-8";
+  script.async = true;
+  document.head.appendChild(script);
+}
+
+document.getElementById("gigs-show").addEventListener("click", loadGigs);
 
 /* ---------- CAPTCHA (Cloudflare Turnstile) ---------- */
 let captchaRequested = false;
@@ -134,6 +205,8 @@ contactForm.addEventListener("submit", async e => {
   if (result.success) {
     closeSection("contact");
     document.getElementById("thank-you-modal").classList.remove("hidden");
+    home.inert = socialLinks.inert = true;
+    focusSection("thank-you-modal");
   } else {
     showStatus(CONTACT_ERRORS[result.error] || CONTACT_ERRORS.error);
   }
@@ -147,10 +220,31 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty("--banner-height", `${banner.offsetHeight}px`);
 }).observe(banner);
 
+function cookiesAccepted() {
+  return localStorage.getItem("cookieChoice") === "accepted";
+}
+
+function showBanner() {
+  banner.style.display = "flex";
+}
+
 function saveCookieChoice(accepted) {
-  localStorage.setItem("cookiesAccepted", accepted);
+  const hadAccepted = cookiesAccepted();
+  localStorage.setItem("cookieChoice", accepted ? "accepted" : "declined");
   banner.style.display = "none";
-  if (accepted) loadGA();
+  history.replaceState(null, "", window.location.hash === "#cookie-settings" ? "#home" : window.location.href);
+
+  if (accepted && !hadAccepted) {
+    loadGA();
+    if (!document.getElementById("gigs").classList.contains("hidden")) loadGigs();
+  } else if (!accepted && hadAccepted) {
+    // Remove the analytics cookies, then reload so nothing already loaded keeps running
+    document.cookie.split("; ").map(c => c.split("=")[0]).filter(name => name.startsWith("_ga")).forEach(name => {
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}`;
+    });
+    window.location.reload();
+  }
 }
 
 document.getElementById("cookie-accept").addEventListener("click", () => saveCookieChoice(true));
@@ -170,6 +264,6 @@ function loadGA() {
 }
 
 // The banner itself is shown by the inline script in index.html
-if (localStorage.getItem("cookiesAccepted") === "true") loadGA();
+if (cookiesAccepted()) loadGA();
 
 showSectionFromUrl();

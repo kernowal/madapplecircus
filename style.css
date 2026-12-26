@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'League Gothic';
+  src: url('assets/fonts/league-gothic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -10,14 +17,6 @@ body, html {
   font-size: 22px;
   background: black;
   overflow: hidden;
-}
-
-h1 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 1px;
-  color: transparent;
 }
 
 h2 {
@@ -45,7 +44,22 @@ form {
   max-width: 400px;
 }
 
+label {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #E89D02;
+  outline-offset: 3px;
+}
+
+/* Headings only take focus so screen readers announce the panel */
+h2:focus {
+  outline: none;
+}
+
 input, textarea {
+  font-size: 16px; /* smaller text makes iPhones zoom in */
   padding: 0.75rem;
   margin: 0.5rem 0;
   border: none;
@@ -99,14 +113,39 @@ button {
 .mac-logo {
   width: 450px;
   height: 450px;
-  max-height: calc(100vh - 7rem - var(--banner-height, 0px));
+  max-height: calc(100vh - 11rem - var(--banner-height, 0px));
   object-fit: contain;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
   transition: transform 0.3s ease;
 }
 
-.logo-wrapper {
+.hero-buttons {
   display: flex;
-  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-btn {
+  min-width: 110px;
+  padding: 0.4rem 1rem;
+  border: 2px solid #E89D02;
+  border-radius: 4px;
+  background: #E89D02;
+  color: #000;
+  font-size: 26px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hero-btn:hover {
+  background: #000;
+  color: #E89D02;
 }
 
 /* Side navigation */
@@ -122,13 +161,15 @@ button {
   background-color: rgba(0,0,0,0.7);
   position: fixed;
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s 0.3s;
   z-index: 10;
   padding: 4rem 1.5rem 5rem;
 }
 
 .sidenav.open {
   transform: translateX(0);
+  visibility: visible;
   transition: transform 0.3s ease;
 }
 
@@ -136,6 +177,11 @@ button {
   color: #fff;
   text-decoration: none;
   font-size: 28px;
+}
+
+.sidenav .nav-small {
+  font-size: 18px;
+  opacity: 0.8;
 }
 
 .sidenav a:hover {
@@ -192,9 +238,12 @@ button {
     height: 300px;
   }
 
-  .mac-logo.nav-open {
+  .hero.nav-open {
     transform: translateX(-65px);
-    transition: transform 0.3s ease;
+  }
+
+  .hero.nav-open .hero-buttons {
+    visibility: hidden;
   }
 }
 
@@ -228,7 +277,7 @@ button {
   flex-direction: column;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .bwbg {
@@ -242,6 +291,7 @@ button {
   visibility: hidden;
   pointer-events: none;
   transform: scale(0.98);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s 0.6s;
 }
 
 .menu a {
@@ -307,6 +357,37 @@ button {
 .modal p {
   max-width: 600px;
   margin-bottom: 0.5rem;
+}
+
+.gigs-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 90%;
+  max-width: 900px;
+}
+
+#gigs-widget {
+  width: 100%;
+}
+
+.gigs-consent {
+  color: #fff;
+  text-align: center;
+}
+
+.gigs-consent[hidden] {
+  display: none;
+}
+
+.gigs-link {
+  color: #E89D02;
+}
+
+.gigs-wrapper .cancel-btn {
+  min-width: 200px;
 }
 
 .trap {
@@ -456,6 +537,26 @@ footer a:hover .social-icon {
   }
 }
 
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .mac-logo {
+    max-height: calc(100vh - 6rem - var(--banner-height, 0px));
+    width: auto;
+  }
+
+  #home .overlay {
+    padding-top: 1.5rem;
+  }
+}
+
 
 
 /* 
@@ -467,3 +568,9 @@ ORANGE #E89D02 232 157 2
 PINK #E35B70
 RED #C53C54
 */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
