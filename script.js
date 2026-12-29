@@ -1,9 +1,7 @@
-const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbykaB4Bjp5bvaUv2Ioiq2cjMuUXXD0lxybKts4UtEslkmoujAZOEb-veEJqpHErOPgK/exec";
-// Filters out stray internet traffic. Public, so it must match AUTH_KEY in the Apps Script but isn't a secret.
-const CONTACT_AUTH_KEY = "5d4900c6b40444859cd06e71d1aee32f";
-// Cloudflare Turnstile site key (public). The CAPTCHA is off while this is empty: the band's Google
-// account blocks the permission the Apps Script needs to check it.
-const TURNSTILE_SITE_KEY = "";
+// Cloudflare Worker that checks the CAPTCHA, then passes the message on (cloudflare/contact-worker.js)
+const CONTACT_ENDPOINT = "https://mac-contact.macmusicmedia-803.workers.dev/";
+// Cloudflare Turnstile site key (public). The CAPTCHA is off while this is empty.
+const TURNSTILE_SITE_KEY = "0x4AAAAAAF_4dtdt886ekrfu";
 
 /* ---------- Sections ---------- */
 const sections = document.querySelectorAll(".section");
@@ -67,7 +65,7 @@ function loadCaptcha() {
       sitekey: TURNSTILE_SITE_KEY,
       theme: "dark",
       size: "flexible",
-      // If it breaks, let the message go: the Apps Script decides whether a CAPTCHA is required
+      // If it breaks, still send: the Worker replies with an error that shows our email address
       "error-callback": () => { captchaWidget = null; }
     });
   };
@@ -83,7 +81,7 @@ const contactForm = document.getElementById("contact-form");
 const contactButton = document.getElementById("contact-btn");
 const contactStatus = document.getElementById("contact-status");
 
-// Keys match the error codes returned by apps-script/Code.gs
+// Keys match the error codes returned by the Worker and apps-script/Code.gs
 const CONTACT_ERRORS = {
   invalid: "PLEASE CHECK YOUR NAME, EMAIL AND MESSAGE, THEN TRY AGAIN.",
   captcha: "WE COULDN'T CONFIRM YOU'RE HUMAN. PLEASE TRY AGAIN, OR EMAIL",
@@ -113,7 +111,6 @@ contactForm.addEventListener("submit", async e => {
   }
 
   const data = new FormData(contactForm);
-  data.set("auth_key", CONTACT_AUTH_KEY);
   data.set("cf-turnstile-response", token);
 
   contactButton.disabled = true;
