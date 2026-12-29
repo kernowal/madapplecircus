@@ -369,17 +369,111 @@ button {
   max-width: 900px;
 }
 
-#gigs-widget {
+.gigs-list {
   width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.gigs-consent {
+.gig {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid #6BCCC1;
   color: #fff;
+}
+
+.gig-date {
+  flex: 0 0 4rem;
+  color: #6BCCC1;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.gig-day,
+.gig-month {
+  display: block;
+}
+
+.gig-day {
+  font-size: 40px;
+}
+
+.gig-where {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.gig-name,
+.gig-place {
+  margin: 0;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.gig-name {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.gig-btn,
+.gig-sold-out {
+  flex-shrink: 0;
+  min-width: 90px;
+  padding: 0.3rem 0.75rem;
+  border: 2px solid #E89D02;
+  border-radius: 4px;
   text-align: center;
 }
 
-.gigs-consent[hidden] {
+.gig-btn {
+  background: #E89D02;
+  color: #000;
+  text-decoration: none;
+}
+
+.gig-btn:hover {
+  background: #000;
+  color: #E89D02;
+}
+
+.gig-sold-out {
+  border-color: transparent;
+}
+
+/* The social icons would sit on top of the list */
+#gigs:not(.hidden) ~ footer {
   display: none;
+}
+
+@media (max-width: 550px) {
+  .gig {
+    gap: 0.6rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .gig-date {
+    flex-basis: 3.5rem;
+  }
+
+  .gig-btn,
+  .gig-sold-out {
+    min-width: 76px;
+    padding: 0.3rem 0.4rem;
+  }
+}
+
+.gigs-status {
+  margin: 0;
+  color: #fff;
+  text-align: center;
 }
 
 .gigs-link {

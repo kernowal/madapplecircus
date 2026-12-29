@@ -62,7 +62,7 @@
   
   <h1 class="sr-only">Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
   <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie choice">
-    <p>WE'D LIKE TO USE COOKIES TO SEE HOW OUR WEBSITE IS USED AND TO SHOW OUR GIG LIST FROM BANDSINTOWN. IS THAT OK? <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
+    <p>WE'D LIKE TO USE ANALYTICS COOKIES TO SEE HOW OUR WEBSITE IS USED. IS THAT OK? <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
     <div class="cookie-buttons">
       <button type="button" id="cookie-decline">DECLINE</button>
       <button type="button" id="cookie-accept">ACCEPT</button>
@@ -70,7 +70,7 @@
   </div>
   <script>
     // Inline so the banner is in place before the first paint and nothing jumps
-    if (localStorage.getItem("cookieChoice") === null) {
+    if (localStorage.getItem("cookiesAccepted") === null) {
       const cookieBanner = document.getElementById("cookie-banner");
       cookieBanner.style.display = "flex";
       document.documentElement.style.setProperty("--banner-height", `${cookieBanner.offsetHeight}px`);
@@ -83,7 +83,6 @@
       <div class="hero" id="hero">
         <img src="assets/mac-logo-900.webp" alt="Mad Apple Circus Logo" class="mac-logo" id="mac-logo" width="900" height="900" fetchpriority="high">
         <div class="hero-buttons">
-          <a href="https://open.spotify.com/artist/7MN4FW4FDjVRTAhpIb3iAS" target="_blank" rel="noopener noreferrer" class="hero-btn">LISTEN</a>
           <a href="#gigs" class="hero-btn">TICKETS</a>
         </div>
       </div>
@@ -120,11 +119,8 @@
     <div class="overlay">
       <div class="gigs-wrapper">
         <h2 id="gigs-title" tabindex="-1">UPCOMING GIGS</h2>
-        <div id="gigs-widget"></div>
-        <div id="gigs-consent" class="gigs-consent">
-          <p>OUR GIG LIST COMES FROM BANDSINTOWN, WHICH MAY SET COOKIES.</p>
-          <button type="button" class="submit" id="gigs-show">SHOW GIGS</button>
-        </div>
+        <ul id="gigs-list" class="gigs-list"></ul>
+        <p id="gigs-status" class="gigs-status" role="status"></p>
         <a href="https://www.bandsintown.com/a/1832686-mad-apple-circus" target="_blank" rel="noopener noreferrer" class="gigs-link">SEE ALL DATES ON BANDSINTOWN</a>
         <button type="button" class="cancel-btn" data-close="gigs">BACK TO HOME</button>
       </div>

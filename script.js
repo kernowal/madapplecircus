@@ -2,9 +2,7 @@
 const CONTACT_ENDPOINT = "https://mac-contact.macmusicmedia-803.workers.dev/";
 // Cloudflare Turnstile site key (public). The CAPTCHA is off while this is empty.
 const TURNSTILE_SITE_KEY = "0x4AAAAAAF_4dtdt886ekrfu";
-const BANDSINTOWN_ARTIST = "id_1832686";
-// Optional: the data-app-id value from the widget code in Bandsintown for Artists
-const BANDSINTOWN_APP_ID = "";
+const GIGS_ENDPOINT = `${CONTACT_ENDPOINT}gigs`; // the same Worker fetches our gigs from Bandsintown
 
 /* ---------- Sections ---------- */
 const sections = document.querySelectorAll(".section");
@@ -17,7 +15,7 @@ function showSection(id) {
   sections.forEach(section => section.classList.toggle("hidden", section.id !== target));
   home.inert = socialLinks.inert = false;
   if (target === "contact") loadCaptcha();
-  if (target === "gigs" && cookiesAccepted()) loadGigs();
+  if (target === "gigs") loadGigs();
   return target;
 }
 
@@ -91,37 +89,65 @@ document.addEventListener("keydown", e => {
   if (open) closeSection(open.id);
 });
 
-/* ---------- Gigs (Bandsintown widget) ---------- */
+/* ---------- Gigs ---------- */
+const gigsList = document.getElementById("gigs-list");
+const gigsStatus = document.getElementById("gigs-status");
 let gigsRequested = false;
 
-function loadGigs() {
+async function loadGigs() {
   if (gigsRequested) return;
   gigsRequested = true;
-  document.getElementById("gigs-consent").hidden = true;
-
-  const widget = document.createElement("a");
-  widget.className = "bit-widget-initializer";
-  Object.assign(widget.dataset, {
-    artistName: BANDSINTOWN_ARTIST,
-    displayPastDates: "false",
-    autoStyle: "false",
-    font: "League Gothic",
-    textColor: "#FFFFFF",
-    linkColor: "#E89D02",
-    backgroundColor: "rgba(0,0,0,0.6)",
-    separatorColor: "#6BCCC1"
-  });
-  if (BANDSINTOWN_APP_ID) widget.dataset.appId = BANDSINTOWN_APP_ID;
-  document.getElementById("gigs-widget").append(widget);
-
-  const script = document.createElement("script");
-  script.src = "https://widgetv3.bandsintown.com/main.min.js";
-  script.charset = "utf-8";
-  script.async = true;
-  document.head.appendChild(script);
+  gigsStatus.textContent = "LOADING GIGS...";
+  try {
+    const response = await fetch(GIGS_ENDPOINT);
+    if (!response.ok) throw new Error(`Gigs replied ${response.status}`);
+    const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+    const gigs = (await response.json()).gigs.filter(gig => gig.date >= today);
+    gigsList.replaceChildren(...gigs.map(gigRow));
+    gigsStatus.textContent = gigs.length ? "" : "NO GIGS ANNOUNCED RIGHT NOW. CHECK BACK SOON!";
+  } catch (err) {
+    gigsRequested = false; // try again next time it's opened
+    gigsStatus.textContent = "SORRY, WE COULDN'T LOAD OUR GIGS. YOU CAN SEE THEM ON BANDSINTOWN BELOW.";
+  }
 }
 
-document.getElementById("gigs-show").addEventListener("click", loadGigs);
+function gigRow(gig) {
+  const add = (parent, tag, className, text) => {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  };
+  const date = new Date(`${gig.date}T12:00:00Z`);
+  const part = options => date.toLocaleDateString("en-GB", { timeZone: "UTC", ...options }).toUpperCase();
+  const row = document.createElement("li");
+  row.className = "gig";
+
+  const when = add(row, "time", "gig-date", "");
+  when.dateTime = gig.date;
+  add(when, "span", "gig-day", part({ day: "numeric" }));
+  const nextYear = date.getUTCFullYear() !== new Date().getFullYear();
+  add(when, "span", "gig-month", ` ${part({ month: "short" })}${nextYear ? ` ${date.getUTCFullYear()}` : ""}`);
+
+  const where = add(row, "div", "gig-where", "");
+  const name = gig.title || gig.venue || "MAD APPLE CIRCUS";
+  add(where, "h3", "gig-name", name);
+  const place = [gig.venue, gig.city, gig.country].filter(text => text && text !== name && text !== "United Kingdom");
+  add(where, "p", "gig-place", place.join(", "));
+
+  const url = gig.tickets || gig.details;
+  if (gig.soldOut) {
+    add(row, "span", "gig-sold-out", "SOLD OUT");
+  } else if (url) {
+    const link = add(row, "a", "gig-btn", gig.tickets ? "TICKETS" : "DETAILS");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `${link.textContent}: ${name}, ${part({ day: "numeric", month: "long" })}`);
+  }
+  return row;
+}
 
 /* ---------- CAPTCHA (Cloudflare Turnstile) ---------- */
 let captchaRequested = false;
@@ -219,7 +245,7 @@ new ResizeObserver(() => {
 }).observe(banner);
 
 function cookiesAccepted() {
-  return localStorage.getItem("cookieChoice") === "accepted";
+  return localStorage.getItem("cookiesAccepted") === "true";
 }
 
 function showBanner() {
@@ -228,13 +254,12 @@ function showBanner() {
 
 function saveCookieChoice(accepted) {
   const hadAccepted = cookiesAccepted();
-  localStorage.setItem("cookieChoice", accepted ? "accepted" : "declined");
+  localStorage.setItem("cookiesAccepted", accepted);
   banner.style.display = "none";
   history.replaceState(null, "", window.location.hash === "#cookie-settings" ? "#home" : window.location.href);
 
   if (accepted && !hadAccepted) {
     loadGA();
-    if (!document.getElementById("gigs").classList.contains("hidden")) loadGigs();
   } else if (!accepted && hadAccepted) {
     // Remove the analytics cookies, then reload so nothing already loaded keeps running
     document.cookie.split("; ").map(c => c.split("=")[0]).filter(name => name.startsWith("_ga")).forEach(name => {
