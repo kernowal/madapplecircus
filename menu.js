@@ -22,3 +22,12 @@ document.addEventListener("keydown", e => {
   burger.focus();
   e.stopImmediatePropagation(); // only close the menu, not the panel behind it
 });
+
+// Close it when someone clicks, taps or tabs away
+document.addEventListener("pointerdown", e => {
+  if (menuIsOpen() && !siteMenu.contains(e.target)) setMenu(false);
+});
+
+siteMenu.addEventListener("focusout", e => {
+  if (e.relatedTarget && !siteMenu.contains(e.relatedTarget)) setMenu(false);
+});
