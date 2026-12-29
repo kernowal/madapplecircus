@@ -51,7 +51,7 @@
   <link rel="icon" href="favicon.ico"/>
 
   <!-- CSS & Fonts -->
-  <link rel="stylesheet" href="style-min.css" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
@@ -61,15 +61,26 @@
   
   <h1>Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
   <div id="cookie-banner" class="cookie-banner">
-    <p>WE USE COOKIES TO IMPROVE YOUR WEBSITE EXPERIENCE. BY CLICKING "ACCEPT" YOU CONSENT TO OUR USE OF COOKIES. <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
-    <button id="cookie-accept">ACCEPT</button>
+    <p>WE'D LIKE TO USE ANALYTICS COOKIES TO SEE HOW OUR WEBSITE IS USED. IS THAT OK? <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
+    <div class="cookie-buttons">
+      <button type="button" id="cookie-decline">DECLINE</button>
+      <button type="button" id="cookie-accept">ACCEPT</button>
+    </div>
   </div>
+  <script>
+    // Inline so the banner is in place before the first paint and nothing jumps
+    if (localStorage.getItem("cookiesAccepted") === null) {
+      const cookieBanner = document.getElementById("cookie-banner");
+      cookieBanner.style.display = "flex";
+      document.documentElement.style.setProperty("--banner-height", `${cookieBanner.offsetHeight}px`);
+    }
+  </script>
 
   <div class="section" id="home" aria-label="Home Section">
     <div class="background" id="background"></div>
     <div class="overlay">
       <div class="logo-wrapper" id="logo-wrapper">
-        <img src="assets/mac-logo.png" alt="Mad Apple Circus Logo" class="mac-logo" id="mac-logo">
+        <img src="assets/mac-logo-900.webp" alt="Mad Apple Circus Logo" class="mac-logo" id="mac-logo" width="900" height="900" fetchpriority="high">
       </div>
 
       <p class="sr-only">
@@ -91,72 +102,36 @@
         <a href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="About">ABOUT</a>
         <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Shop">SHOP</a>
         <a href="https://www.bandsintown.com/a/1832686-mad-apple-circus" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Gigs">LIVE</a>
-        <a href="#signup" class="nav-btn" aria-label="Sign Up" onclick="showForm('signup-form')">MAILING LIST</a>
-        <a href="#contact" class="nav-btn" aria-label="Contact" onclick="showForm('contact-form')">CONTACT</a>
-        <a href="https://drive.google.com/drive/folders/13aPnZFwx2WCW-zkEswuK5mXarilvHSM2" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Downlods">DOWNLOADS</a>
+        <a href="#contact" class="nav-btn" aria-label="Contact">CONTACT</a>
+        <a href="https://drive.google.com/drive/folders/13aPnZFwx2WCW-zkEswuK5mXarilvHSM2" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Downloads">DOWNLOADS</a>
       </nav>
     </div>
   </div>
 
-  <!-- Mailing List Modal Section -->
-  <div class="section bwbg hidden" id="signup" aria-label="Mailing List Signup">
+  <div class="section bwbg hidden" id="contact" aria-label="Contact Form Section">
     <div class="overlay">
-      <div class="form-wrapper" id="signup-form">
-        <h2>JOIN OUR MAILING LIST FOR NEW MUSIC & TOUR UPDATES</h2>
-        <form 
-          id="mailing-list-form"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSdMETAo1ntsKLBAlCjsyjlMEvSxMEdXthnOczAkY-IeJ3cslg/formResponse"
-          method="POST"
-          target="signup_hidden_iframe"
-          onsubmit="return handleSubmit('signup');"
-        >
-          <input type="text" name="entry.220873809" id="signup-name" placeholder="Your name" required pattern="[A-Za-z\s]{2,50}" >
-          <input type="email" name="entry.1653716162" id="signup-email" placeholder="Your email" required>
-          <label class="checkbox-label">
-            <input type="checkbox" name="consent" required>
-            <span>I AGREE TO THE <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</span>
-          </label>
-          <input type="text" name="company" id="signup-honeypot" style="display:none" tabindex="-1" autocomplete="off">
-          <button type="submit" class="submit" id="signup-btn">SUBSCRIBE</button>
-          <button onclick="closeSection('signup')" class="cancel-btn">CANCEL</button>
+      <div class="form-wrapper">
+        <h2>CONTACT / BOOKING FOR MAD APPLE CIRCUS</h2>
+        <form id="contact-form">
+          <input type="text" name="name" id="contact-name" placeholder="Your name" autocomplete="name" required maxlength="100" />
+          <input type="email" name="email" id="contact-email" placeholder="Your email" autocomplete="email" required maxlength="254" />
+          <textarea name="message" id="contact-message" rows="4" placeholder="Your message" required minlength="10" maxlength="5000"></textarea>
+          <!-- Hidden trap field: people never see it, bots fill it in -->
+          <input type="text" name="mac_leave_blank" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="contact-captcha"></div>
+          <p id="contact-status" class="form-status" role="status"></p>
+          <button type="submit" class="submit" id="contact-btn">SEND MESSAGE</button>
+          <button type="button" class="cancel-btn" data-close="contact">CANCEL</button>
         </form>
-        <iframe name="signup_hidden_iframe" id="signup_hidden_iframe" style="display:none;"></iframe>
       </div>
     </div>
   </div>
-  
-  <div class="section bwbg hidden modal" id="signup-success-modal" aria-label="Signup Success Modal">
-    <img src="assets/bird.png" alt="Mad Apple Circus Bird" class="bird-img" id="signup-bird-img" loading="lazy"></img>
-    <h2>THANK YOU!</h2>
-    <p>YOU HAVE BEEN ADDED TO OUR MAILING LIST. SEE YOU IN THE FIELDS!</p>
-    <button class="submit" onclick="closeSection('signup-success-modal')">BACK TO HOME</button>
-  </div>
 
-  <div class="section bwbg hidden" id="contact" aria-label="Contact Form Section">
-    <div class="overlay">
-      <div class="form-wrapper" id="contact-form-wrapper">
-        <h2>CONTACT / BOOKING FOR MAD APPLE CIRCUS</h2>
-        <form
-          id="contact-form"
-          target="contact_hidden_iframe"
-          onsubmit="return handleContactSubmit();"
-        >
-          <input type="text" name="entry.1396552593" id="contact-name" placeholder="Your name" required />
-          <input type="email" name="entry.651070904" id="contact-email" placeholder="Your email" required />
-          <textarea name="entry.1968543940" id="contact-message" rows="4" placeholder="Your message" required minlength="50"></textarea>
-          <input type="text" name="company" id="contact-honeypot" style="display:none" tabindex="-1" autocomplete="off">
-          <button type="submit" class="submit" id="contact-btn">SEND MESSAGE</button>
-          <button onclick="closeSection('contact')" class="cancel-btn">CANCEL</button>
-        </form>
-        <iframe name="contact_hidden_iframe" id="contact_hidden_iframe" style="display:none;"></iframe>
-      </div> 
-    </div>
-  </div>
   <div class="section bwbg hidden modal" id="thank-you-modal" aria-label="Thank You Modal">
-    <img src="assets/bird.png" alt="Mad Apple Circus Bird" class="bird-img" id="signup-bird-img" loading="lazy"></img>
+    <img src="assets/bird.png" alt="Mad Apple Circus Bird" class="bird-img" width="130" height="150" loading="lazy">
     <h2>THANK YOU!</h2>
     <p>YOUR MESSAGE HAS BEEN SENT. WE'LL GET BACK TO YOU AS SOON AS WE CAN.</p>
-    <button class="submit" onclick="closeSection('thank-you-modal')">BACK TO HOME</button>
+    <button type="button" class="submit" data-close="thank-you-modal">BACK TO HOME</button>
   </div>
 
   <footer>
@@ -175,11 +150,8 @@
     <a href="https://facebook.com/madapplecircus" target="_blank" aria-label="Facebook">
       <img src="assets/facebook-icon.svg" alt="Facebook" width="36" height="36" class="social-icon" />
     </a>
-    <a href="https://www.tiktok.com/@madapplecircus" target="_blank" aria-label="Tik Tok">
-      <img src="assets/tiktok-icon.svg" alt="Tik Tok" width="36" height="36" class="social-icon" />
-    </a>
   </footer>
 
-  <script src="script-min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

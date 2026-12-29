@@ -70,7 +70,7 @@ button {
   width: 100%;
   height: 100%;
   z-index: -1;
-  background: url('assets/background_colour.png') 50% 30% / cover no-repeat fixed;
+  background: url('assets/background-colour-1920.webp') 50% 30% / cover no-repeat;
 }
 
 .sr-only {
@@ -86,8 +86,11 @@ button {
 
 /* --- Logo --- */
 .overlay {
-  height: 100vh;
+  min-height: 100%;
+  flex-shrink: 0;
   width: 100%;
+  /* Leaves room for the social icons, and the cookie banner while it shows */
+  padding: 3.5rem 0 calc(3.5rem + var(--banner-height, 0px));
   display: flex;
   justify-content: center;
   background: rgba(0, 0, 0, 0.6);
@@ -96,6 +99,8 @@ button {
 .mac-logo {
   width: 450px;
   height: 450px;
+  max-height: calc(100vh - 7rem - var(--banner-height, 0px));
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
@@ -107,18 +112,19 @@ button {
 /* Side navigation */
 .sidenav {
   width: auto;
-  height: 100vh;
+  top: 0;
+  height: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   right: 0;
-  position: fixed;
   background-color: rgba(0,0,0,0.7);
   position: fixed;
   transform: translateX(100%);
   transition: transform 0.3s ease;
   z-index: 10;
-  padding: 4rem 1.5rem;
+  padding: 4rem 1.5rem 5rem;
 }
 
 .sidenav.open {
@@ -222,15 +228,18 @@ button {
   flex-direction: column;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
 }
 
 .bwbg {
-  background: url('assets/background.png') 50% 30% / cover no-repeat fixed;
+  background: url('assets/background-bw-1920.webp') 50% 30% / cover no-repeat;
+  justify-content: flex-start;
+  overflow-y: auto;
 }
 
 .hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: scale(0.98);
 }
@@ -272,13 +281,13 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
-  width: 100vw;
-  height: 100vh;
+  z-index: 9998;
+  width: 100%;
+  height: 100%;
   background: rgba(0, 0, 0, 0.95);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   text-align: center;
   color: white;
@@ -300,14 +309,24 @@ button {
   margin-bottom: 0.5rem;
 }
 
-.checkbox-label {
-  color: white;
-  display: flex;
-  align-items: center; /* vertically center input with text */
-  gap: 0.5em; /* space between checkbox and text */
+.trap {
+  display: none;
 }
 
-.checkbox-label a {
+.form-status {
+  color: #fff;
+  text-align: center;
+}
+
+.form-status:not(:empty) {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border: 2px solid #E35B70;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.8);
+}
+
+.form-status a {
   color: #E89D02;
 }
 
@@ -329,13 +348,19 @@ button {
 
 .bird-img {
   width: 130px;
+  height: auto;
 }
 
 footer {
   position: fixed;
-  bottom: 1rem;
+  bottom: calc(1rem + var(--banner-height, 0px));
   width: 100%;
   text-align: center;
+  pointer-events: none; /* don't block the menu behind the empty space */
+}
+
+footer a {
+  pointer-events: auto;
 }
 
 footer a {
@@ -387,9 +412,48 @@ footer a:hover .social-icon {
   padding: 0.5rem 1rem;
   font-weight: bold;
   cursor: pointer;
-  margin-left: 1rem;
   border-radius: 3px;
+}
+
+.cookie-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 1rem;
   flex-shrink: 0;
+}
+
+@media (max-width: 550px) {
+  .cookie-banner {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-buttons {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .cookie-buttons button {
+    flex: 1;
+  }
+}
+
+/* Smaller backgrounds for phones */
+@media (max-width: 786px) {
+  #background {
+    background-image: url('assets/background-colour-1000.webp');
+  }
+
+  .bwbg:not(.modal) {
+    background-image: url('assets/background-bw-1000.webp');
+  }
+}
+
+/* Short screens (phones held sideways): panels scroll, so cover the icons */
+@media (max-height: 600px) {
+  .bwbg {
+    z-index: 1;
+  }
 }
 
 
