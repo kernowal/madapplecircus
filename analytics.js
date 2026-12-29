@@ -1,6 +1,6 @@
 // Google Analytics, shared by every page. Only loads once someone has accepted cookies.
 function cookiesAccepted() {
-  return localStorage.getItem("cookieChoice") === "accepted";
+  return localStorage.getItem("cookiesAccepted") === "true";
 }
 
 function loadGA() {
