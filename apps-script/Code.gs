@@ -4,16 +4,16 @@
  * This is a copy for reference: changes only go live when pasted into the Apps Script
  * editor and deployed (Deploy > Manage deployments > edit > New version).
  *
- * Script Properties (Project Settings). Never put their values in this file:
- *   AUTH_KEY          must match CONTACT_AUTH_KEY in script.js
- *   TURNSTILE_SECRET  Cloudflare Turnstile secret key
- *   REQUIRE_CAPTCHA   "true" to reject messages that fail the CAPTCHA
+ * Script Properties (Project Settings):
+ *   AUTH_KEY  must match CONTACT_AUTH_KEY in script.js
+ *
+ * Permissions: the band's Google account blocks new ones, so this only uses the Gmail access it
+ * already has. Calling other Google mail services or outside websites will stop it working.
  *
  * Every rejection returns { success: false, error: code }, so nobody is told their message
  * was sent when it wasn't. The codes match CONTACT_ERRORS in script.js.
  */
 const INBOX = "madapplecircus@gmail.com";
-const ALLOWED_HOSTNAMES = ["madapplecircus.com", "www.madapplecircus.com"];
 const MAX_LENGTH = { name: 100, email: 254, message: 5000 };
 const MAX_PER_HOUR = 20;
 const REPEAT_WAIT_SECONDS = 300; // one message per address per 5 minutes
@@ -37,13 +37,7 @@ function doPost(e) {
     const message = (p.message || "").trim();
     if (!isValid(name, email, message)) return reject("invalid", "invalid fields");
 
-    // 4. CAPTCHA
-    if (!passesCaptcha(p["cf-turnstile-response"], props.getProperty("TURNSTILE_SECRET"))) {
-      if (props.getProperty("REQUIRE_CAPTCHA") === "true") return reject("captcha", "captcha failed");
-      console.log("CAPTCHA not passed, but REQUIRE_CAPTCHA is off");
-    }
-
-    // 5. Limits, then send
+    // 4. Limits, then send
     return sendWithinLimits(name, email, message);
 
   } catch (err) {
@@ -60,22 +54,6 @@ function isValid(name, email, message) {
     /^[^@\s,;<>"]+@[^@\s,;<>"]+\.[^@\s,;<>"]+$/.test(email);
 }
 
-function passesCaptcha(token, secret) {
-  if (!token || !secret) return false;
-  try {
-    const response = UrlFetchApp.fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "post",
-      payload: { secret: secret, response: token },
-      muteHttpExceptions: true
-    });
-    const result = JSON.parse(response.getContentText());
-    return result.success === true && ALLOWED_HOSTNAMES.includes(result.hostname);
-  } catch (err) {
-    console.error(err);
-    return false;
-  }
-}
-
 function sendWithinLimits(name, email, message) {
   // One at a time, so simultaneous messages are counted properly
   const lock = LockService.getScriptLock();
@@ -90,7 +68,6 @@ function sendWithinLimits(name, email, message) {
     if (cache.get(senderKey)) return reject("rate_limited", "repeat sender");
     const sentThisHour = Number(cache.get(hourKey) || 0);
     if (sentThisHour >= MAX_PER_HOUR) return reject("busy", "hourly cap reached");
-    if (MailApp.getRemainingDailyQuota() < 1) return reject("busy", "daily email quota used up");
 
     const subject = (looksLikeSpam(name, message) ? "[Possible spam] " : "") + "New Contact Form Submission";
     const body =
@@ -98,7 +75,7 @@ function sendWithinLimits(name, email, message) {
       "Email: " + email + "\n" +
       "Message:\n" + message;
 
-    MailApp.sendEmail(INBOX, subject, body, { replyTo: email, name: "MAC website query" });
+    GmailApp.sendEmail(INBOX, subject, body, { replyTo: email, name: "MAC website query" });
 
     // The email has gone, so a problem here must not be reported as a failure
     try {
@@ -127,4 +104,15 @@ function reject(code, reason) {
 function respond(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Run this from the editor to check everything works. It sends a real email to the band.
+function testContactForm() {
+  const result = doPost({ parameter: {
+    auth_key: PropertiesService.getScriptProperties().getProperty("AUTH_KEY"),
+    name: "Editor test",
+    email: "test" + Date.now() + "@example.com",
+    message: "Test message sent from the Apps Script editor"
+  }});
+  console.log("RESULT: " + result.getContent());
 }
