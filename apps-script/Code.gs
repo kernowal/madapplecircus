@@ -5,10 +5,12 @@
  * editor and deployed (Deploy > Manage deployments > edit > New version).
  *
  * Script Properties (Project Settings):
- *   AUTH_KEY  must match CONTACT_AUTH_KEY in script.js
+ *   AUTH_KEY  must match AUTH_KEY in the Cloudflare Worker (cloudflare/contact-worker.js)
  *
  * Permissions: the band's Google account blocks new ones, so this only uses the Gmail access it
  * already has. Calling other Google mail services or outside websites will stop it working.
+ *
+ * The website sends messages to the Worker, which checks the CAPTCHA and passes them on here.
  *
  * Every rejection returns { success: false, error: code }, so nobody is told their message
  * was sent when it wasn't. The codes match CONTACT_ERRORS in script.js.
