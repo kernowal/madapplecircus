@@ -1,26 +1,8 @@
-/* About, Downloads and 404 pages, styled after the press pack */
-@font-face {
-  font-family: 'Kode Mono';
-  src: url('assets/fonts/kode-mono-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Kode Mono';
-  src: url('assets/fonts/kode-mono-700.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
+/* About, Downloads, Privacy and 404 pages. Same look as Gigs and Contact in style.css */
 :root {
-  /* The press pack uses Disket Mono: to switch, add its files above and change this */
-  --font: 'Kode Mono', monospace;
-  --ink: #1f1f1f;
+  --gold: #E89D02;
   --teal: #6BCCC1;
-  --dark-teal: #308577;
-  --red: #C53C54;
-  --texture: url('assets/about/texture.webp') center / cover;
+  --panel: rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -31,13 +13,37 @@
 
 body {
   background: #000;
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: clamp(16px, 1.35vw, 24px);
-  line-height: 1.45;
+  color: #fff;
+  font-family: 'League Gothic', sans-serif;
+  font-size: clamp(22px, 1.6vw, 28px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
 
-h1, h2, h3, p, figcaption, li, nav, .site-footer {
+/* The photo behind every page, darkened like the Gigs and Contact panels */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('assets/background-bw-1920.webp') 50% 30% / cover no-repeat;
+}
+
+@media (max-width: 786px) {
+  body::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('assets/background-bw-1000.webp');
+  }
+}
+
+h1, h2, h3, strong {
+  font-weight: 400; /* the font has no bold */
+}
+
+strong {
+  color: var(--teal);
+}
+
+h1, h2, h3, p, figcaption, li, blockquote {
   text-transform: uppercase;
 }
 
@@ -56,7 +62,7 @@ ul {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -73,86 +79,42 @@ ul {
   position: absolute;
   top: -5rem;
   left: 1rem;
-  z-index: 1;
+  z-index: 12;
   padding: 0.5rem 1rem;
   background: #fff;
+  color: #000;
 }
 
 .skip-link:focus {
   top: 1rem;
 }
 
-/* ---------- Panels ---------- */
-.pale {
-  background: linear-gradient(rgba(236,243,242,0.72), rgba(236,243,242,0.72)), var(--texture);
-}
-
-.teal {
-  background: linear-gradient(rgba(107,204,193,0.72), rgba(107,204,193,0.72)), var(--texture);
-}
-
-.red {
-  background: linear-gradient(rgba(190,52,76,0.86), rgba(190,52,76,0.86)), var(--texture);
-  color: #fff;
-}
-
+/* ---------- Buttons ---------- */
 .button {
   display: inline-block;
-  padding: 0.6em 1em;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 700;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--gold);
+  color: #000;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.button:hover {
-  background: var(--red);
+.button:hover, .button.outline {
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--gold);
 }
 
-.red .button {
-  background: #fff;
-  color: var(--ink);
+.button.outline:hover {
+  background: var(--gold);
+  color: #000;
 }
 
-.red .button:hover {
-  background: var(--teal);
-}
-
-/* ---------- Header and footer ---------- */
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  flex-wrap: wrap;
-  padding: 0.5rem 4%;
-  color: #fff;
-}
-
-.site-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-}
-
-.site-header nav a, .site-footer a {
-  padding: 0.4rem 0;
-  text-decoration: none;
-}
-
-.site-header a:hover, .site-footer a:hover, [aria-current] {
-  color: var(--teal);
-}
-
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 2rem;
-  padding: 1.5rem 4%;
-  color: #fff;
+.page-end {
+  padding: 2.5rem 1rem 3.5rem;
+  text-align: center;
 }
 
 /* ---------- About ---------- */
@@ -189,7 +151,6 @@ ul {
 .cover-title h1 {
   font-size: clamp(2.4rem, 4.2vw, 5rem);
   line-height: 1.05;
-  letter-spacing: 0.04em;
 }
 
 .bio {
@@ -204,10 +165,6 @@ ul {
   margin-top: 1.45em;
 }
 
-.contact {
-  font-weight: 700;
-}
-
 .contact p + p {
   margin-top: 1em;
 }
@@ -217,7 +174,8 @@ ul {
 }
 
 .bio-card .contact {
-  padding: 1.75rem 5%;
+  padding: 1.25rem 5%;
+  background: var(--panel);
 }
 
 .bio-card img {
@@ -257,7 +215,6 @@ ul {
 
 .bird img {
   width: 40%;
-  filter: invert(1);
 }
 
 .q1 { grid-area: 1 / 1 / 9 / 2; padding-left: 0 !important; }
@@ -296,8 +253,9 @@ ul {
   text-align: right;
 }
 
-.sounds h3 {
-  font-size: inherit;
+.sounds h3, .lineup-main h2 {
+  color: var(--teal);
+  font-size: 1.4em;
 }
 
 .social {
@@ -309,13 +267,11 @@ ul {
 }
 
 .social a {
-  padding: 0.7rem;
-  border-radius: 50%;
-  background: var(--dark-teal);
+  padding: 0.5rem;
 }
 
 .social a:hover {
-  background: var(--red);
+  transform: scale(1.1);
 }
 
 .social img {
@@ -383,7 +339,6 @@ ul {
 
 .lineup-main h2 {
   padding: 10% 8% 0 14%;
-  font-size: inherit;
 }
 
 .lineup-main > p {
@@ -411,7 +366,8 @@ ul {
 
 /* ---------- Downloads ---------- */
 .page-title {
-  padding: 3rem 8%;
+  padding: 3.5rem 8% 0;
+  text-align: center;
 }
 
 .page-title h1 {
@@ -424,6 +380,7 @@ ul {
 }
 
 .downloads h2 {
+  color: var(--teal);
   margin: 2.5rem 0 1rem;
 }
 
@@ -442,7 +399,8 @@ ul {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  background: #fff;
+  border-bottom: 1px solid var(--teal);
+  background: var(--panel);
 }
 
 .file p {
@@ -466,11 +424,40 @@ ul {
 
 .preview.dark {
   padding: 1rem;
-  background: var(--ink);
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .preview.dark img {
   object-fit: contain;
+}
+
+/* ---------- Privacy ---------- */
+.policy {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 0;
+}
+
+.policy h1 {
+  text-align: center;
+}
+
+.policy h2 {
+  margin: 1.5rem 0 0.25rem;
+  color: var(--teal);
+}
+
+.policy p, .policy li {
+  text-transform: none;
+}
+
+.policy ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.policy a {
+  color: var(--gold);
 }
 
 /* ---------- 404 ---------- */

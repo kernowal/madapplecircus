@@ -13,7 +13,7 @@ const LINKABLE_SECTIONS = ["home", "gigs", "contact"]; // sections a #link can o
 function showSection(id) {
   const target = LINKABLE_SECTIONS.includes(id) ? id : "home";
   sections.forEach(section => section.classList.toggle("hidden", section.id !== target));
-  home.inert = socialLinks.inert = false;
+  home.inert = socialLinks.inert = siteMenu.inert = false;
   if (target === "contact") loadCaptcha();
   if (target === "gigs") loadGigs();
   return target;
@@ -64,26 +64,9 @@ document.querySelectorAll("[data-close]").forEach(button => {
 window.addEventListener("popstate", showSectionFromUrl);
 window.addEventListener("hashchange", showSectionFromUrl);
 
-/* ---------- Menu ---------- */
-const burger = document.getElementById("burger");
-const sidenav = document.getElementById("sidenav");
-
-function setMenu(open) {
-  sidenav.classList.toggle("open", open);
-  burger.classList.toggle("open", open);
-  document.getElementById("mac-logo").classList.toggle("nav-open", open);
-  burger.setAttribute("aria-expanded", open);
-}
-
-burger.addEventListener("click", () => setMenu(!sidenav.classList.contains("open")));
-
+/* ---------- Escape key ---------- */
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (sidenav.classList.contains("open")) {
-    setMenu(false);
-    burger.focus();
-    return;
-  }
   // Not the contact form: a stray key press shouldn't wipe a half-written message
   const open = document.querySelector("#thank-you-modal:not(.hidden), #gigs:not(.hidden)");
   if (open) closeSection(open.id);
@@ -229,7 +212,7 @@ contactForm.addEventListener("submit", async e => {
   if (result.success) {
     closeSection("contact");
     document.getElementById("thank-you-modal").classList.remove("hidden");
-    home.inert = socialLinks.inert = true;
+    home.inert = socialLinks.inert = siteMenu.inert = true;
     focusSection("thank-you-modal");
   } else {
     showStatus(CONTACT_ERRORS[result.error] || CONTACT_ERRORS.error);

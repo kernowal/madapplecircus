@@ -14,34 +14,42 @@
   <meta property="og:url" content="https://madapplecircus.com/about.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico">
-  <link rel="preload" href="assets/fonts/kode-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="pages.css">
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a href="./" class="home-link"><img src="assets/mac-logo-900.webp" alt="Mad Apple Circus home" width="72" height="72"></a>
-    <nav aria-label="Main navigation">
-      <a href="about.html" aria-current="page">About</a>
-      <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer">Shop</a>
-      <a href="./#gigs">Gigs</a>
-      <a href="./#contact">Contact</a>
-      <a href="downloads.html">Downloads</a>
+  <header id="site-menu">
+    <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="sidenav" id="sidenav" aria-label="Main navigation">
+      <a href="./#home" class="nav-btn nav-home">HOME</a>
+      <a href="about.html" class="nav-btn" aria-current="page">ABOUT</a>
+      <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer" class="nav-btn">SHOP</a>
+      <a href="./#gigs" class="nav-btn">GIGS</a>
+      <a href="./#contact" class="nav-btn">CONTACT</a>
+      <a href="downloads.html" class="nav-btn">DOWNLOADS</a>
+      <a href="privacy.html" class="nav-small">PRIVACY POLICY</a>
+      <a href="./#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="cover">
-      <div class="cover-logo pale"><img src="assets/about/logo-colour.webp" alt="Mad Apple Circus" width="790" height="790"></div>
+      <div class="cover-logo"><img src="assets/mac-logo-900.webp" alt="Mad Apple Circus" width="900" height="900"></div>
       <img src="assets/about/cover.webp" alt="Two of the band’s vocalists on stage, one with an arm in the air" width="800" height="1234" class="cover-photo">
-      <div class="cover-title teal">
+      <div class="cover-title">
         <h1><span class="sr-only">Mad Apple Circus </span>Press Pack 2026</h1>
         <a class="button" href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" download>Download press pack (PDF, 4.9&nbsp;MB)</a>
       </div>
     </section>
 
-    <section class="bio pale">
+    <section class="bio">
       <h2 class="sr-only">About the band</h2>
       <div class="bio-text">
         <p>Mad Apple Circus is a high-energy ska punk nine-piece from Bristol UK, known for their explosive live shows and genre-defying sound.</p>
@@ -51,7 +59,7 @@
       </div>
       <div class="bio-card">
         <img src="assets/about/band.webp" alt="The nine members of Mad Apple Circus squeezed together, laughing at the camera" width="1000" height="666" loading="lazy">
-        <div class="red contact">
+        <div class="contact">
           <p>Press: Steph Faulkner<br>Bookings: Josh Chapman</p>
           <p><a href="mailto:madapplecircus@gmail.com">madapplecircus@gmail.com</a></p>
           <p><a class="button" href="./#contact">Contact us</a></p>
@@ -61,7 +69,7 @@
 
     <img class="full" src="assets/about/live-1-1800.webp" srcset="assets/about/live-1-900.webp 900w, assets/about/live-1-1800.webp 1800w" sizes="100vw" alt="The band on stage under red lights, with vocals, brass and saxophones" width="1800" height="1013" loading="lazy">
 
-    <section class="collage pale">
+    <section class="collage">
       <h2 class="sr-only">What people say</h2>
       <blockquote class="q1"><p>“They can turn any field into a dusty jump up, with the authenticity of 60’s ska and the hip-hop flow of the 23rd century.”</p><footer>– Chris Tofu</footer></blockquote>
       <img src="assets/about/dancing.webp" alt="A vocalist dancing on stage with the horn section behind" width="630" height="660" class="p1" loading="lazy">
@@ -76,7 +84,7 @@
 
     <img class="full" src="assets/about/live-2-1800.webp" srcset="assets/about/live-2-900.webp 900w, assets/about/live-2-1800.webp 1800w" sizes="100vw" alt="Two of the band singing to each other in front of a packed crowd" width="1800" height="1013" loading="lazy">
 
-    <section class="music pale">
+    <section class="music">
       <h2 class="sr-only">Music</h2>
       <div class="albums">
         <figure>
@@ -126,18 +134,18 @@
 
     <img class="full" src="assets/about/live-3-1800.webp" srcset="assets/about/live-3-900.webp 900w, assets/about/live-3-1800.webp 1800w" sizes="100vw" alt="Two vocalists sharing the stage under green and orange lights" width="1800" height="1013" loading="lazy">
 
-    <section class="videos pale">
+    <section class="videos">
       <h2 class="sr-only">Videos</h2>
       <div class="video-list">
-        <div class="video-row red">
+        <div class="video-row">
           <a class="video" href="https://youtu.be/xIzwABnbLmk" data-video="xIzwABnbLmk" data-title="Spitfire Dub (Official)" target="_blank" rel="noopener noreferrer"><img src="assets/about/video-spitfire-dub.webp" alt="Play Spitfire Dub (Official)" width="605" height="278" loading="lazy"></a>
           <p><a href="https://youtu.be/xIzwABnbLmk" target="_blank" rel="noopener noreferrer">Spitfire Dub (Official)</a><br>2025</p>
         </div>
-        <div class="video-row pale">
+        <div class="video-row">
           <a class="video" href="https://youtu.be/dLwenbK1EGo" data-video="dLwenbK1EGo" data-title="Funk Bunker (Official)" target="_blank" rel="noopener noreferrer"><img src="assets/about/video-funk-bunker.webp" alt="Play Funk Bunker (Official)" width="625" height="276" loading="lazy"></a>
           <p><a href="https://youtu.be/dLwenbK1EGo" target="_blank" rel="noopener noreferrer">Funk Bunker (Official)</a><br>2023</p>
         </div>
-        <div class="video-row teal">
+        <div class="video-row">
           <a class="video" href="https://youtu.be/2hJomhFOLSA" data-video="2hJomhFOLSA" data-title="Boomtown Engine House Aftermovie" target="_blank" rel="noopener noreferrer"><img src="assets/about/video-boomtown.webp" alt="Play Boomtown Engine House Aftermovie" width="453" height="222" loading="lazy"></a>
           <p><a href="https://youtu.be/2hJomhFOLSA" target="_blank" rel="noopener noreferrer">Boomtown Engine House Aftermovie</a><br>2022</p>
         </div>
@@ -150,14 +158,14 @@
 
     <img class="full" src="assets/about/live-4-1800.webp" srcset="assets/about/live-4-900.webp 900w, assets/about/live-4-1800.webp 1800w" sizes="100vw" alt="Two vocalists crouching at the front of the stage, singing" width="1800" height="1013" loading="lazy">
 
-    <section class="lineup pale">
+    <section class="lineup">
       <div class="lineup-main">
         <h2>Mad Apple Circus are:</h2>
         <p>Sam Wilson Tancock (MC), Steph Faulkner (vox, trumpet), Lucas Chapman (vox), Josh ‘Ydott’ White (guest MC), Sarah Bhagotra (trombone, BVs), Alex Ogilvie (alto sax), Stu Blick (tenor sax), Josh Chapman (guitar), Seb Scholfield (bass), Jello Brindle (drums)</p>
-        <div class="teal photo-panel"><img src="assets/about/guitar.webp" alt="The guitarist playing a red electric guitar" width="775" height="947" loading="lazy"></div>
+        <div class="photo-panel"><img src="assets/about/guitar.webp" alt="The guitarist playing a red electric guitar" width="775" height="947" loading="lazy"></div>
       </div>
       <div class="lineup-side">
-        <div class="teal photo-panel"><img src="assets/about/drums.webp" alt="The drummer grinning behind the kit" width="725" height="967" loading="lazy"></div>
+        <div class="photo-panel"><img src="assets/about/drums.webp" alt="The drummer grinning behind the kit" width="725" height="967" loading="lazy"></div>
         <div class="contact">
           <p>Press: Steph Faulkner<br>Bookings: Josh Chapman</p>
           <p><a href="mailto:madapplecircus@gmail.com">madapplecircus@gmail.com</a></p>
@@ -170,12 +178,9 @@
     <img class="full" src="assets/about/crowd-1800.webp" srcset="assets/about/crowd-900.webp 900w, assets/about/crowd-1800.webp 1800w" sizes="100vw" alt="The whole band on stage with a cheering crowd behind them" width="1800" height="1013" loading="lazy">
   </main>
 
-  <footer class="site-footer">
-    <a href="./">Home</a>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="./#cookie-settings">Cookie settings</a>
-  </footer>
+  <div class="page-end"><a class="button outline" href="./">Back to home</a></div>
 
+  <script src="menu.js"></script>
   <script src="analytics.js"></script>
   <script src="about.js"></script>
 </body>

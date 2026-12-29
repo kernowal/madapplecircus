@@ -1,10 +1,3 @@
-@font-face {
-  font-family: 'League Gothic';
-  src: url('assets/fonts/league-gothic.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -123,97 +116,13 @@ button {
   align-items: center;
 }
 
-/* Side navigation */
-.sidenav {
-  width: auto;
-  top: 0;
-  height: 100%;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  right: 0;
-  background-color: rgba(0,0,0,0.7);
-  position: fixed;
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform 0.3s ease, visibility 0s 0.3s;
-  z-index: 10;
-  padding: 4rem 1.5rem 5rem;
-}
-
-.sidenav.open {
-  transform: translateX(0);
-  visibility: visible;
-  transition: transform 0.3s ease;
-}
-
-.sidenav a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 28px;
-}
-
-.sidenav .nav-small {
-  font-size: 18px;
-  opacity: 0.8;
-}
-
-.sidenav a:hover {
-  /* text-decoration: underline; */
-  color: #E89D02;
-}
-
-/* ---------- Burger ---------- */
-.burger {
-  display: flex;
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 11;
-  background: none;
-  border: none;
-  cursor: pointer;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.burger span {
-  width: 26px;
-  height: 3px;
-  background: #fff;
-  transition: 0.3s;
-}
-
-
-.content {
-  padding-top: 4rem;
-}
-
-/* Burger animation */
-.burger.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.burger.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.burger.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.burger.open span {
-  background: #E89D02;
-}
-
 @media (max-width: 786px) {
   .mac-logo {
     width: 300px;
     height: 300px;
   }
 
-  .mac-logo.nav-open {
+  .menu-open .mac-logo {
     transform: translateX(-65px);
   }
 }

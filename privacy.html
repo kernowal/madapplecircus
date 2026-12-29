@@ -4,14 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Mad Apple Circus</title>
-  <link rel="stylesheet" href="privacy.css">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-  <header>
-    <h1>Privacy Policy</h1>
+  <header id="site-menu">
+    <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="sidenav" id="sidenav" aria-label="Main navigation">
+      <a href="./#home" class="nav-btn nav-home">HOME</a>
+      <a href="about.html" class="nav-btn">ABOUT</a>
+      <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer" class="nav-btn">SHOP</a>
+      <a href="./#gigs" class="nav-btn">GIGS</a>
+      <a href="./#contact" class="nav-btn">CONTACT</a>
+      <a href="downloads.html" class="nav-btn">DOWNLOADS</a>
+      <a href="privacy.html" class="nav-small" aria-current="page">PRIVACY POLICY</a>
+      <a href="./#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
+    </nav>
   </header>
 
-  <main>
+  <main class="policy">
+    <h1>Privacy Policy</h1>
     <section>
       <p>Mad Apple Circus ("we", "our", "us") respects your privacy and is committed to protecting any personal data you share with us through our website.</p>
     </section>
@@ -68,8 +85,7 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Mad Apple Circus</p>
-  </footer>
+  <div class="page-end"><a class="button outline" href="./">Back to home</a></div>
+  <script src="menu.js"></script>
 </body>
 </html>
