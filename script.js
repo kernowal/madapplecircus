@@ -1,8 +1,9 @@
 const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbykaB4Bjp5bvaUv2Ioiq2cjMuUXXD0lxybKts4UtEslkmoujAZOEb-veEJqpHErOPgK/exec";
 // Filters out stray internet traffic. Public, so it must match AUTH_KEY in the Apps Script but isn't a secret.
 const CONTACT_AUTH_KEY = "5d4900c6b40444859cd06e71d1aee32f";
-// Cloudflare Turnstile site key (public). The CAPTCHA is switched off while this is empty.
-const TURNSTILE_SITE_KEY = "0x4AAAAAAF_4dtdt886ekrfu";
+// Cloudflare Turnstile site key (public). The CAPTCHA is off while this is empty: the band's Google
+// account blocks the permission the Apps Script needs to check it.
+const TURNSTILE_SITE_KEY = "";
 const BANDSINTOWN_ARTIST = "id_1832686";
 // Optional: the data-app-id value from the widget code in Bandsintown for Artists
 const BANDSINTOWN_APP_ID = "";
