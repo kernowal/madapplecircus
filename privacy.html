@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Mad Apple Circus</title>
   <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="pages.css">
 </head>
 <body>
+  <script src="cookies.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-menu">
     <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
       <span></span>
@@ -23,11 +26,11 @@
       <a href="./#contact" class="nav-btn">CONTACT</a>
       <a href="downloads.html" class="nav-btn">DOWNLOADS</a>
       <a href="privacy.html" class="nav-small" aria-current="page">PRIVACY POLICY</a>
-      <a href="./#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
+      <a href="#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
     </nav>
   </header>
 
-  <main class="policy">
+  <main class="policy" id="main">
     <h1>Privacy Policy</h1>
     <section>
       <p>Mad Apple Circus ("we", "our", "us") respects your privacy and is committed to protecting any personal data you share with us through our website.</p>
@@ -76,7 +79,7 @@
     <section>
       <h2>Cookies</h2>
       <p>If you click “Accept” on the cookie banner, we use Google Analytics to collect anonymized usage data, which helps us improve the website. If you click “Decline”, it isn’t loaded. We store your choice in your browser so we don’t ask again.</p>
-      <p>You can change your mind at any time in <a href="./#cookie-settings">cookie settings</a>.</p>
+      <p>You can change your mind at any time in <a href="#cookie-settings">cookie settings</a>.</p>
     </section>
 
     <section>

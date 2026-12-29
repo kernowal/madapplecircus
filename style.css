@@ -6,7 +6,7 @@
 
 body, html {
   height: 100%;
-  font-family: 'League Gothic', sans-serif;
+  font-family: 'League Gothic', 'League Gothic Fallback', sans-serif;
   font-size: 22px;
   background: black;
   overflow: hidden;
@@ -65,7 +65,7 @@ button {
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  font-family: 'League Gothic', sans-serif;
+  font-family: 'League Gothic', 'League Gothic Fallback', sans-serif;
   font-size: 22px;
   font-weight: 400;
 }
@@ -295,7 +295,7 @@ button {
   min-width: 0;
   margin: 0;
   padding: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .gig-name,
@@ -310,50 +310,62 @@ button {
   line-height: 1.1;
 }
 
-.gig-btn,
-.gig-sold-out {
+.gig-btn {
   flex-shrink: 0;
   min-width: 90px;
   padding: 0.3rem 0.75rem;
   border: 2px solid #E89D02;
   border-radius: 4px;
-  text-align: center;
-}
-
-.gig-btn {
   background: #E89D02;
   color: #000;
+  text-align: center;
   text-decoration: none;
 }
 
-.gig-btn:hover {
+.gig-btn.sold-out {
+  border-color: transparent;
+  background: none;
+  color: #fff;
+}
+
+a.gig-btn.sold-out {
+  text-decoration: underline;
+}
+
+a.gig-btn:hover {
   background: #000;
   color: #E89D02;
 }
 
-.gig-sold-out {
-  border-color: transparent;
-}
-
-/* The social icons would sit on top of the list */
-#gigs:not(.hidden) ~ footer {
+/* The social icons would sit on top of the gig list and the form's buttons */
+body:has(#gigs:not(.hidden), #contact:not(.hidden)) footer {
   display: none;
 }
 
+/* On phones the button goes under the text, so long names have room */
 @media (max-width: 550px) {
   .gig {
-    gap: 0.6rem;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0 0.6rem;
     padding: 0.75rem 0.6rem;
   }
 
   .gig-date {
-    flex-basis: 3.5rem;
+    grid-row: 1 / span 2;
   }
 
-  .gig-btn,
-  .gig-sold-out {
-    min-width: 76px;
-    padding: 0.3rem 0.5rem;
+  .gig-btn {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .gig-btn.sold-out {
+    min-width: 0;
+    margin-top: 0;
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
@@ -404,6 +416,7 @@ button {
 
 .submit {
   background: rgb(232, 157, 2);
+  color: #000;
   margin: 0.5rem 0;
   min-width: 200px;
 }
@@ -439,67 +452,6 @@ footer a:hover .social-icon {
   transform: scale(1.1);
 }
 
-/* COOKIE BANNER */
-.cookie-banner {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(0,0,0,0.9);
-  color: #fff;
-  padding: 1rem 1.5rem;
-  display: none;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  flex-wrap: nowrap;
-  z-index: 9999;
-}
-
-.cookie-banner p {
-  margin: 0;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.cookie-banner a {
-  color: #6BCCC1; 
-  text-decoration: underline;
-}
-
-.cookie-banner button {
-  background-color: #6BCCC1;
-  border: none;
-  color: #000;
-  padding: 0.5rem 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 3px;
-}
-
-.cookie-buttons {
-  display: flex;
-  gap: 0.5rem;
-  margin-left: 1rem;
-  flex-shrink: 0;
-}
-
-@media (max-width: 550px) {
-  .cookie-banner {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .cookie-buttons {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .cookie-buttons button {
-    flex: 1;
-  }
-}
-
 /* Smaller backgrounds for phones */
 @media (max-width: 786px) {
   #background {
@@ -511,15 +463,6 @@ footer a:hover .social-icon {
   }
 }
 
-/* Short screens (phones held sideways): panels scroll, so cover the icons */
-@media (max-height: 600px) {
-  .bwbg {
-    z-index: 1;
-  }
-}
-
-
-
 /* 
 BLACK #000000
 WHITE #FFFFFF
@@ -529,9 +472,3 @@ ORANGE #E89D02 232 157 2
 PINK #E35B70
 RED #C53C54
 */
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}

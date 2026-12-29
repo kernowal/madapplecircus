@@ -66,23 +66,7 @@
 </head>
 
 <body>
-  
-  <h1 class="sr-only">Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
-  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie choice">
-    <p>WE'D LIKE TO USE ANALYTICS COOKIES TO SEE HOW OUR WEBSITE IS USED. IS THAT OK? <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
-    <div class="cookie-buttons">
-      <button type="button" id="cookie-decline">DECLINE</button>
-      <button type="button" id="cookie-accept">ACCEPT</button>
-    </div>
-  </div>
-  <script>
-    // Inline so the banner is in place before the first paint and nothing jumps
-    if (localStorage.getItem("cookiesAccepted") === null) {
-      const cookieBanner = document.getElementById("cookie-banner");
-      cookieBanner.style.display = "flex";
-      document.documentElement.style.setProperty("--banner-height", `${cookieBanner.offsetHeight}px`);
-    }
-  </script>
+  <script src="cookies.js"></script>
 
   <header id="site-menu">
     <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
@@ -102,7 +86,10 @@
     </nav>
   </header>
 
-  <div class="section" id="home" aria-label="Home Section">
+  <main>
+  <h1 class="sr-only">Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
+
+  <div class="section" id="home">
     <div class="background" id="background"></div>
     <div class="overlay">
       <div class="logo-wrapper" id="logo-wrapper">
@@ -149,6 +136,8 @@
     </div>
   </div>
 
+  </main>
+
   <div class="section bwbg hidden modal" id="thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="thank-you-title">
     <img src="assets/bird.png" alt="" class="bird-img" width="130" height="150" loading="lazy">
     <h2 id="thank-you-title" tabindex="-1">THANK YOU!</h2>
@@ -174,7 +163,6 @@
     </a>
   </footer>
 
-  <script src="analytics.js"></script>
   <script src="menu.js"></script>
   <script src="script.js"></script>
 </body>

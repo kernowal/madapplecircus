@@ -20,6 +20,7 @@
 </head>
 
 <body>
+  <script src="cookies.js"></script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-menu">
     <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
@@ -35,7 +36,7 @@
       <a href="./#contact" class="nav-btn">CONTACT</a>
       <a href="downloads.html" class="nav-btn" aria-current="page">DOWNLOADS</a>
       <a href="privacy.html" class="nav-small">PRIVACY POLICY</a>
-      <a href="./#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
+      <a href="#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
     </nav>
   </header>
 
@@ -50,38 +51,62 @@
       as the link and remove the "download" attribute.
     -->
     <div class="downloads">
-      <h2>Press</h2>
+      <h2>Press and tech</h2>
       <ul class="files">
         <li class="file">
           <div class="preview"><img src="assets/downloads/press-pack.webp" alt="" loading="lazy"></div>
-          <h3>Press pack 2026</h3>
-          <p>Bio, photos, music, videos, line-up and contacts</p>
+          <h3>Press pack</h3>
+          <p>Bio, photos, music and contacts</p>
           <p class="meta">PDF, 4.9&nbsp;MB</p>
-          <a class="button" href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" download aria-label="Download Press pack 2026">Download</a>
+          <a class="button" href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" download aria-label="Download Press pack">Download</a>
+        </li>
+        <li class="file">
+          <div class="preview"><img src="assets/downloads/tech-spec.webp" alt="" loading="lazy"></div>
+          <h3>Template tech spec</h3>
+          <p>Final spec may vary with line-up</p>
+          <p class="meta">PDF, 355&nbsp;KB</p>
+          <a class="button" href="assets/downloads/mad-apple-circus-template-tech-spec.pdf" download aria-label="Download Template tech spec">Download</a>
         </li>
       </ul>
       <h2>Photos</h2>
       <ul class="files">
         <li class="file">
-          <div class="preview"><img src="assets/downloads/band-photo.webp" alt="" loading="lazy"></div>
-          <h3>Band photo</h3>
-          <p>High-resolution portrait for posters and listings</p>
+          <div class="preview whole"><img src="assets/downloads/band-photo.webp" alt="" loading="lazy"></div>
+          <h3>Band photo, portrait</h3>
+          <p>For posters</p>
           <p class="meta">JPG, 4000 × 6000, 1.9&nbsp;MB</p>
-          <a class="button" href="assets/mad-apple-circus-band-photo.jpg" download aria-label="Download Band photo">Download</a>
+          <a class="button" href="assets/mad-apple-circus-band-photo.jpg" download aria-label="Download Band photo, portrait">Download</a>
+        </li>
+        <li class="file">
+          <div class="preview"><img src="assets/downloads/band-photo-landscape.webp" alt="" loading="lazy"></div>
+          <h3>Band photo, landscape</h3>
+          <p>For websites</p>
+          <p class="meta">JPG, 4000 × 2667, 2.8&nbsp;MB</p>
+          <a class="button" href="assets/downloads/mad-apple-circus-band-photo-landscape.jpg" download aria-label="Download Band photo, landscape">Download</a>
+        </li>
+        <li class="file">
+          <div class="preview"><img src="assets/downloads/live-2026-horns.webp" alt="" loading="lazy"></div>
+          <h3>Live 2026, horns</h3>
+          <p class="meta">JPG, 5331 × 3554, 3.8&nbsp;MB</p>
+          <a class="button" href="assets/downloads/mad-apple-circus-live-2026-horns.jpg" download aria-label="Download Live 2026, horns">Download</a>
         </li>
         <li class="file">
           <div class="preview"><img src="assets/downloads/thekla-2025-crowd.webp" alt="" loading="lazy"></div>
-          <h3>Thekla 2025, crowd</h3>
-          <p>The band on stage with the crowd behind, September 2025</p>
+          <h3>Album launch 2025, crowd</h3>
           <p class="meta">JPG, 6000 × 4000, 5.4&nbsp;MB</p>
-          <a class="button" href="assets/downloads/mad-apple-circus-thekla-2025-crowd.jpg" download aria-label="Download Thekla 2025, crowd">Download</a>
+          <a class="button" href="assets/downloads/mad-apple-circus-thekla-2025-crowd.jpg" download aria-label="Download Album launch 2025, crowd">Download</a>
         </li>
         <li class="file">
           <div class="preview"><img src="assets/downloads/thekla-2025-band.webp" alt="" loading="lazy"></div>
-          <h3>Thekla 2025, on stage</h3>
-          <p>Vocals, trombone and sax mid-song, September 2025</p>
+          <h3>Album launch 2025, on stage</h3>
           <p class="meta">JPG, 6000 × 4000, 3.5&nbsp;MB</p>
-          <a class="button" href="assets/downloads/mad-apple-circus-thekla-2025-band.jpg" download aria-label="Download Thekla 2025, on stage">Download</a>
+          <a class="button" href="assets/downloads/mad-apple-circus-thekla-2025-band.jpg" download aria-label="Download Album launch 2025, on stage">Download</a>
+        </li>
+        <li class="file">
+          <div class="preview whole"><img src="assets/downloads/live-2025-horns.webp" alt="" loading="lazy"></div>
+          <h3>Boomtown 2025, horns</h3>
+          <p class="meta">JPG, 4000 × 5328, 3.5&nbsp;MB</p>
+          <a class="button" href="assets/downloads/mad-apple-circus-live-2025-horns.jpg" download aria-label="Download Boomtown 2025, horns">Download</a>
         </li>
       </ul>
       <h2>Logos</h2>
@@ -89,23 +114,14 @@
         <li class="file">
           <div class="preview dark"><img src="assets/mac-logo.png" alt="" loading="lazy"></div>
           <h3>Logo, white</h3>
-          <p>For dark backgrounds</p>
           <p class="meta">PNG, 1200 × 1200, transparent, 99&nbsp;KB</p>
           <a class="button" href="assets/mac-logo.png" download aria-label="Download Logo, white">Download</a>
         </li>
         <li class="file">
           <div class="preview dark"><img src="assets/downloads/logo-textured.webp" alt="" loading="lazy"></div>
-          <h3>Logo, textured</h3>
-          <p>Teal, for dark backgrounds</p>
+          <h3>Logo, teal</h3>
           <p class="meta">PNG, 1748 × 1242, transparent, 0.7&nbsp;MB</p>
-          <a class="button" href="assets/downloads/mad-apple-circus-logo-textured.png" download aria-label="Download Logo, textured">Download</a>
-        </li>
-        <li class="file">
-          <div class="preview dark"><img src="assets/bird.png" alt="" loading="lazy"></div>
-          <h3>Bird, white</h3>
-          <p>For dark backgrounds</p>
-          <p class="meta">PNG, 663 × 764, transparent, 28&nbsp;KB</p>
-          <a class="button" href="assets/bird.png" download aria-label="Download Bird, white">Download</a>
+          <a class="button" href="assets/downloads/mad-apple-circus-logo-textured.png" download aria-label="Download Logo, teal">Download</a>
         </li>
       </ul>
       <h2>Everything else</h2>
@@ -117,6 +133,5 @@
   <div class="page-end"><a class="button outline" href="./">Back to home</a></div>
 
   <script src="menu.js"></script>
-  <script src="analytics.js"></script>
 </body>
 </html>
