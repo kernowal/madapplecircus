@@ -4,14 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Mad Apple Circus</title>
-  <link rel="stylesheet" href="privacy.css">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-  <header>
-    <h1>Privacy Policy</h1>
+  <script src="cookies.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-menu">
+    <button type="button" class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidenav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="sidenav" id="sidenav" aria-label="Main navigation">
+      <a href="./#home" class="nav-btn nav-home">HOME</a>
+      <a href="about.html" class="nav-btn">ABOUT</a>
+      <a href="https://shop.madapplecircus.com" target="_blank" rel="noopener noreferrer" class="nav-btn">SHOP</a>
+      <a href="./#gigs" class="nav-btn">GIGS</a>
+      <a href="./#contact" class="nav-btn">CONTACT</a>
+      <a href="downloads.html" class="nav-btn">DOWNLOADS</a>
+      <a href="privacy.html" class="nav-small" aria-current="page">PRIVACY POLICY</a>
+      <a href="#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
+    </nav>
   </header>
 
-  <main>
+  <main class="policy" id="main">
+    <h1>Privacy Policy</h1>
     <section>
       <p>Mad Apple Circus ("we", "our", "us") respects your privacy and is committed to protecting any personal data you share with us through our website.</p>
     </section>
@@ -38,6 +58,7 @@
         <li><strong>Google:</strong> Contact form messages are processed by Google Apps Script and delivered to our Gmail inbox.</li>
         <li><strong>Cloudflare:</strong> Contact form messages pass through Cloudflare, which uses its Turnstile service to tell people from spam bots. When you open the form, Cloudflare may process technical information such as your IP address and browser details. See the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy addendum</a>.</li>
         <li><strong>Bandsintown:</strong> Our gig dates come from Bandsintown through our Cloudflare service, so Bandsintown receives no information about you unless you follow a link to its website or a ticket seller.</li>
+        <li><strong>YouTube:</strong> Videos on our About page only load from YouTube when you press play. YouTube may then set cookies and process technical information such as your IP address.</li>
       </ul>
     </section>
 
@@ -58,7 +79,7 @@
     <section>
       <h2>Cookies</h2>
       <p>If you click “Accept” on the cookie banner, we use Google Analytics to collect anonymized usage data, which helps us improve the website. If you click “Decline”, it isn’t loaded. We store your choice in your browser so we don’t ask again.</p>
-      <p>You can change your mind at any time in <a href="./#cookie-settings">cookie settings</a>.</p>
+      <p>You can change your mind at any time in <a href="#cookie-settings">cookie settings</a>.</p>
     </section>
 
     <section>
@@ -67,8 +88,7 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Mad Apple Circus</p>
-  </footer>
+  <div class="page-end"><a class="button outline" href="./">Back to home</a></div>
+  <script src="menu.js"></script>
 </body>
 </html>

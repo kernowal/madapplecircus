@@ -1,0 +1,192 @@
+/* Font, background shade, menu and cookie banner, shared by every page */
+@font-face {
+  font-family: 'League Gothic';
+  src: url('assets/fonts/league-gothic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Shown while League Gothic loads. Shrunk to take up the same space, so the page doesn't jump when it arrives */
+@font-face {
+  font-family: 'League Gothic Fallback';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 56%;
+  ascent-override: 173%;
+  descent-override: 41%;
+  line-gap-override: 0%;
+}
+
+/* How dark the band photo is behind Gigs, Contact, Downloads and Privacy */
+:root {
+  --shade: rgba(0, 0, 0, 0.85);
+}
+
+/* The gap at the sides of every page, and above and below each part of it */
+:root {
+  --gutter: clamp(24px, 7vw, 100px);
+  --side: max(var(--gutter), calc((100% - 1200px) / 2)); /* also stops content getting wider than 1200px */
+  --space: clamp(40px, 6vw, 88px);
+}
+
+/* Side navigation */
+.sidenav {
+  width: auto;
+  top: 0;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  right: 0;
+  background-color: rgba(0,0,0,0.7);
+  position: fixed;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s 0.3s;
+  z-index: 10;
+  padding: 88px 32px calc(110px + var(--banner-height, 0px));
+}
+
+.sidenav.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s ease;
+}
+
+.sidenav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 28px;
+}
+
+.sidenav .nav-small {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.sidenav a:hover {
+  color: #E89D02;
+}
+
+/* ---------- Burger ---------- */
+.burger {
+  display: flex;
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 11;
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.burger span {
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  transition: 0.3s;
+}
+
+/* Burger animation */
+.burger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.burger.open span {
+  background: #E89D02;
+}
+
+/* Home is only listed when you're somewhere else */
+body:has(#home:not(.hidden)) .nav-home {
+  display: none;
+}
+
+.sidenav [aria-current] {
+  color: #6BCCC1;
+}
+
+/* ---------- Cookie banner ---------- */
+/* Sizes are in px because 1rem is bigger on the homepage than on other pages */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0,0,0,0.9);
+  color: #fff;
+  padding: 22px 33px;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  flex-wrap: nowrap;
+  z-index: 9999;
+}
+
+.cookie-banner p {
+  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cookie-banner a {
+  color: #6BCCC1;
+  text-decoration: underline;
+}
+
+.cookie-banner button {
+  background-color: #6BCCC1;
+  border: none;
+  color: #000;
+  padding: 11px 22px;
+  font: bold 22px 'League Gothic', 'League Gothic Fallback', sans-serif;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.cookie-buttons {
+  display: flex;
+  gap: 11px;
+  margin-left: 22px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 550px) {
+  .cookie-banner {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cookie-buttons {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .cookie-buttons button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Fades between pages where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

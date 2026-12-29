@@ -13,16 +13,14 @@ const LINKABLE_SECTIONS = ["home", "gigs", "contact"]; // sections a #link can o
 function showSection(id) {
   const target = LINKABLE_SECTIONS.includes(id) ? id : "home";
   sections.forEach(section => section.classList.toggle("hidden", section.id !== target));
-  home.inert = socialLinks.inert = false;
+  home.inert = socialLinks.inert = siteMenu.inert = false;
   if (target === "contact") loadCaptcha();
   if (target === "gigs") loadGigs();
   return target;
 }
 
 function showSectionFromUrl() {
-  const id = window.location.hash.substring(1);
-  showSection(id);
-  if (id === "cookie-settings") showBanner();
+  showSection(window.location.hash.substring(1));
 }
 
 // Moves keyboard and screen reader users to whatever has just opened
@@ -42,16 +40,12 @@ function closeSection(id) {
   focusSection("home");
 }
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+// Cookie settings links are handled in cookies.js
+document.querySelectorAll('a[href^="#"]:not([href="#cookie-settings"])').forEach(link => {
   link.addEventListener("click", e => {
     e.preventDefault();
     const hash = link.getAttribute("href");
     setMenu(false);
-    if (hash === "#cookie-settings") {
-      showBanner();
-      document.getElementById("cookie-decline").focus();
-      return;
-    }
     focusSection(showSection(hash.substring(1)));
     if (window.location.hash !== hash) history.pushState(null, "", hash);
   });
@@ -64,26 +58,9 @@ document.querySelectorAll("[data-close]").forEach(button => {
 window.addEventListener("popstate", showSectionFromUrl);
 window.addEventListener("hashchange", showSectionFromUrl);
 
-/* ---------- Menu ---------- */
-const burger = document.getElementById("burger");
-const sidenav = document.getElementById("sidenav");
-
-function setMenu(open) {
-  sidenav.classList.toggle("open", open);
-  burger.classList.toggle("open", open);
-  document.getElementById("mac-logo").classList.toggle("nav-open", open);
-  burger.setAttribute("aria-expanded", open);
-}
-
-burger.addEventListener("click", () => setMenu(!sidenav.classList.contains("open")));
-
+/* ---------- Escape key ---------- */
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (sidenav.classList.contains("open")) {
-    setMenu(false);
-    burger.focus();
-    return;
-  }
   // Not the contact form: a stray key press shouldn't wipe a half-written message
   const open = document.querySelector("#thank-you-modal:not(.hidden), #gigs:not(.hidden)");
   if (open) closeSection(open.id);
@@ -136,15 +113,16 @@ function gigRow(gig) {
   const place = [gig.venue, gig.city, gig.country].filter(text => text && text !== name && text !== "United Kingdom");
   add(where, "p", "gig-place", place.join(", "));
 
-  const url = gig.tickets || gig.details;
-  if (gig.soldOut) {
-    add(row, "span", "gig-sold-out", "SOLD OUT");
-  } else if (url) {
-    const link = add(row, "a", "gig-btn", gig.tickets ? "TICKETS" : "DETAILS");
+  const url = gig.soldOut ? gig.details || gig.tickets : gig.tickets || gig.details;
+  const label = gig.soldOut ? "SOLD OUT" : gig.tickets ? "TICKETS" : "DETAILS";
+  if (url) {
+    const link = add(row, "a", gig.soldOut ? "gig-btn sold-out" : "gig-btn", label);
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `${link.textContent}: ${name}, ${part({ day: "numeric", month: "long" })}`);
+    link.setAttribute("aria-label", `${label}: ${name}, ${part({ day: "numeric", month: "long" })}`);
+  } else if (gig.soldOut) {
+    add(row, "span", "gig-btn sold-out", label);
   }
   return row;
 }
@@ -177,6 +155,7 @@ function loadCaptcha() {
 const contactForm = document.getElementById("contact-form");
 const contactButton = document.getElementById("contact-btn");
 const contactStatus = document.getElementById("contact-status");
+let sending = false; // rather than disabling the button, which would lose keyboard users their place
 
 // Keys match the error codes returned by the Worker and apps-script/Code.gs
 const CONTACT_ERRORS = {
@@ -199,7 +178,7 @@ function showStatus(text) {
 
 contactForm.addEventListener("submit", async e => {
   e.preventDefault();
-  if (contactButton.disabled) return;
+  if (sending) return;
 
   const token = captchaWidget === null ? "" : turnstile.getResponse(captchaWidget) || "";
   if (captchaWidget !== null && !token) {
@@ -210,7 +189,8 @@ contactForm.addEventListener("submit", async e => {
   const data = new FormData(contactForm);
   data.set("cf-turnstile-response", token);
 
-  contactButton.disabled = true;
+  sending = true;
+  contactButton.setAttribute("aria-disabled", "true");
   contactButton.textContent = "SENDING...";
   showStatus("");
 
@@ -222,71 +202,19 @@ contactForm.addEventListener("submit", async e => {
     result = { success: false, error: "error" };
   }
 
-  contactButton.disabled = false;
+  sending = false;
+  contactButton.removeAttribute("aria-disabled");
   contactButton.textContent = "SEND MESSAGE";
   if (captchaWidget !== null) turnstile.reset(captchaWidget); // each token only works once
 
   if (result.success) {
     closeSection("contact");
     document.getElementById("thank-you-modal").classList.remove("hidden");
-    home.inert = socialLinks.inert = true;
+    home.inert = socialLinks.inert = siteMenu.inert = true;
     focusSection("thank-you-modal");
   } else {
     showStatus(CONTACT_ERRORS[result.error] || CONTACT_ERRORS.error);
   }
 });
-
-/* ---------- Cookie banner ---------- */
-const banner = document.getElementById("cookie-banner");
-
-// Keeps the logo and social icons clear of the banner, whatever its height
-new ResizeObserver(() => {
-  document.documentElement.style.setProperty("--banner-height", `${banner.offsetHeight}px`);
-}).observe(banner);
-
-function cookiesAccepted() {
-  return localStorage.getItem("cookiesAccepted") === "true";
-}
-
-function showBanner() {
-  banner.style.display = "flex";
-}
-
-function saveCookieChoice(accepted) {
-  const hadAccepted = cookiesAccepted();
-  localStorage.setItem("cookiesAccepted", accepted);
-  banner.style.display = "none";
-  history.replaceState(null, "", window.location.hash === "#cookie-settings" ? "#home" : window.location.href);
-
-  if (accepted && !hadAccepted) {
-    loadGA();
-  } else if (!accepted && hadAccepted) {
-    // Remove the analytics cookies, then reload so nothing already loaded keeps running
-    document.cookie.split("; ").map(c => c.split("=")[0]).filter(name => name.startsWith("_ga")).forEach(name => {
-      document.cookie = `${name}=; Max-Age=0; path=/`;
-      document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}`;
-    });
-    window.location.reload();
-  }
-}
-
-document.getElementById("cookie-accept").addEventListener("click", () => saveCookieChoice(true));
-document.getElementById("cookie-decline").addEventListener("click", () => saveCookieChoice(false));
-
-// Only called after consent
-function loadGA() {
-  const gaScript = document.createElement("script");
-  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-076LPQ12GX";
-  gaScript.async = true;
-  document.head.appendChild(gaScript);
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-076LPQ12GX");
-}
-
-// The banner itself is shown by the inline script in index.html
-if (cookiesAccepted()) loadGA();
 
 showSectionFromUrl();

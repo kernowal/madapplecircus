@@ -119,5 +119,9 @@ function toGig(event) {
 }
 
 function webLink(url) {
-  return /^https?:\/\//i.test(url || "") ? url : "";
+  if (!/^https?:\/\//i.test(url || "") || !URL.canParse(url)) return "";
+  const link = new URL(url);
+  if (!link.searchParams.has("app_id")) return url;
+  link.searchParams.delete("app_id"); // Bandsintown puts our private key in its links
+  return link.href;
 }
