@@ -71,7 +71,7 @@ const sidenav = document.getElementById("sidenav");
 function setMenu(open) {
   sidenav.classList.toggle("open", open);
   burger.classList.toggle("open", open);
-  document.getElementById("hero").classList.toggle("nav-open", open);
+  document.getElementById("mac-logo").classList.toggle("nav-open", open);
   burger.setAttribute("aria-expanded", open);
 }
 

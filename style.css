@@ -113,39 +113,14 @@ button {
 .mac-logo {
   width: 450px;
   height: 450px;
-  max-height: calc(100vh - 11rem - var(--banner-height, 0px));
+  max-height: calc(100vh - 7rem - var(--banner-height, 0px));
   object-fit: contain;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
   transition: transform 0.3s ease;
 }
 
-.hero-buttons {
+.logo-wrapper {
   display: flex;
-  gap: 0.75rem;
-}
-
-.hero-btn {
-  min-width: 110px;
-  padding: 0.4rem 1rem;
-  border: 2px solid #E89D02;
-  border-radius: 4px;
-  background: #E89D02;
-  color: #000;
-  font-size: 26px;
-  text-align: center;
-  text-decoration: none;
-}
-
-.hero-btn:hover {
-  background: #000;
-  color: #E89D02;
+  align-items: center;
 }
 
 /* Side navigation */
@@ -238,12 +213,8 @@ button {
     height: 300px;
   }
 
-  .hero.nav-open {
+  .mac-logo.nav-open {
     transform: translateX(-65px);
-  }
-
-  .hero.nav-open .hero-buttons {
-    visibility: hidden;
   }
 }
 
@@ -628,26 +599,6 @@ footer a:hover .social-icon {
 @media (max-height: 600px) {
   .bwbg {
     z-index: 1;
-  }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .hero {
-    flex-direction: row;
-    gap: 2rem;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .mac-logo {
-    max-height: calc(100vh - 6rem - var(--banner-height, 0px));
-    width: auto;
-  }
-
-  #home .overlay {
-    padding-top: 1.5rem;
   }
 }
 
