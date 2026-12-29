@@ -11,6 +11,13 @@
   --shade: rgba(0, 0, 0, 0.85);
 }
 
+/* The gap at the sides of every page, and above and below each part of it */
+:root {
+  --gutter: clamp(24px, 7vw, 100px);
+  --side: max(var(--gutter), calc((100% - 1200px) / 2)); /* also stops content getting wider than 1200px */
+  --space: clamp(40px, 6vw, 88px);
+}
+
 /* Side navigation */
 .sidenav {
   width: auto;
@@ -19,7 +26,7 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 28px;
   right: 0;
   background-color: rgba(0,0,0,0.7);
   position: fixed;
@@ -27,7 +34,7 @@
   visibility: hidden;
   transition: transform 0.3s ease, visibility 0s 0.3s;
   z-index: 10;
-  padding: 4rem 1.5rem 5rem;
+  padding: 88px 32px 110px;
 }
 
 .sidenav.open {
@@ -55,11 +62,12 @@
 .burger {
   display: flex;
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: 14px;
+  right: 14px;
   z-index: 11;
   background: none;
   border: none;
+  padding: 10px;
   cursor: pointer;
   flex-direction: column;
   gap: 5px;
