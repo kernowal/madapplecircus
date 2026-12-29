@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'League Gothic';
+  src: url('assets/fonts/league-gothic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -10,14 +17,6 @@ body, html {
   font-size: 22px;
   background: black;
   overflow: hidden;
-}
-
-h1 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 1px;
-  color: transparent;
 }
 
 h2 {
@@ -45,7 +44,22 @@ form {
   max-width: 400px;
 }
 
+label {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #E89D02;
+  outline-offset: 3px;
+}
+
+/* Headings only take focus so screen readers announce the panel */
+h2:focus {
+  outline: none;
+}
+
 input, textarea {
+  font-size: 16px; /* smaller text makes iPhones zoom in */
   padding: 0.75rem;
   margin: 0.5rem 0;
   border: none;
@@ -122,13 +136,15 @@ button {
   background-color: rgba(0,0,0,0.7);
   position: fixed;
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s 0.3s;
   z-index: 10;
   padding: 4rem 1.5rem 5rem;
 }
 
 .sidenav.open {
   transform: translateX(0);
+  visibility: visible;
   transition: transform 0.3s ease;
 }
 
@@ -136,6 +152,11 @@ button {
   color: #fff;
   text-decoration: none;
   font-size: 28px;
+}
+
+.sidenav .nav-small {
+  font-size: 18px;
+  opacity: 0.8;
 }
 
 .sidenav a:hover {
@@ -194,7 +215,6 @@ button {
 
   .mac-logo.nav-open {
     transform: translateX(-65px);
-    transition: transform 0.3s ease;
   }
 }
 
@@ -228,7 +248,7 @@ button {
   flex-direction: column;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .bwbg {
@@ -242,6 +262,7 @@ button {
   visibility: hidden;
   pointer-events: none;
   transform: scale(0.98);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s 0.6s;
 }
 
 .menu a {
@@ -307,6 +328,131 @@ button {
 .modal p {
   max-width: 600px;
   margin-bottom: 0.5rem;
+}
+
+.gigs-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 90%;
+  max-width: 900px;
+}
+
+.gigs-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gig {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid #6BCCC1;
+  color: #fff;
+}
+
+.gig-date {
+  flex: 0 0 4rem;
+  color: #6BCCC1;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.gig-day,
+.gig-month {
+  display: block;
+}
+
+.gig-day {
+  font-size: 40px;
+}
+
+.gig-where {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.gig-name,
+.gig-place {
+  margin: 0;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.gig-name {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.gig-btn,
+.gig-sold-out {
+  flex-shrink: 0;
+  min-width: 90px;
+  padding: 0.3rem 0.75rem;
+  border: 2px solid #E89D02;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.gig-btn {
+  background: #E89D02;
+  color: #000;
+  text-decoration: none;
+}
+
+.gig-btn:hover {
+  background: #000;
+  color: #E89D02;
+}
+
+.gig-sold-out {
+  border-color: transparent;
+}
+
+/* The social icons would sit on top of the list */
+#gigs:not(.hidden) ~ footer {
+  display: none;
+}
+
+@media (max-width: 550px) {
+  .gig {
+    gap: 0.6rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .gig-date {
+    flex-basis: 3.5rem;
+  }
+
+  .gig-btn,
+  .gig-sold-out {
+    min-width: 76px;
+    padding: 0.3rem 0.4rem;
+  }
+}
+
+.gigs-status {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+
+.gigs-link {
+  color: #E89D02;
+}
+
+.gigs-wrapper .cancel-btn {
+  min-width: 200px;
 }
 
 .trap {
@@ -467,3 +613,9 @@ ORANGE #E89D02 232 157 2
 PINK #E35B70
 RED #C53C54
 */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

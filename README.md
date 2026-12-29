@@ -64,6 +64,10 @@ Pushing or merging to `master` builds the site and puts it live (`.github/workfl
 
 Edit the source files, not `dist/`, which is rebuilt each time and isn't saved in Git.
 
+## Gigs
+
+The gig list comes from Bandsintown, through the same Cloudflare Worker as the contact form (`/gigs`). Add or change gigs in Bandsintown for Artists and the site updates within about 15 minutes.
+
 ## Contact form
 
 Website form → Cloudflare Worker (checks the CAPTCHA) → Google Apps Script (emails the band)
@@ -72,7 +76,7 @@ The code for the last two is kept here for reference. **Changing these files doe
 
 | File | Runs in | Private settings |
 |---|---|---|
-| `cloudflare/contact-worker.js` | Cloudflare Worker `mac-contact` | `TURNSTILE_SECRET`, `AUTH_KEY` |
+| `cloudflare/contact-worker.js` | Cloudflare Worker `mac-contact` | `TURNSTILE_SECRET`, `AUTH_KEY`, `BANDSINTOWN_KEY` |
 | `apps-script/Code.gs` | The band's Google account | `AUTH_KEY` |
 
 `AUTH_KEY` must be the same in both places. This repository is public, so never put the private values in it.

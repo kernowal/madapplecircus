@@ -18,7 +18,10 @@
   <meta property="og:title" content="Mad Apple Circus" />
   <meta property="og:site_name" content="Mad Apple Circus">
   <meta property="og:description" content="Listen, shop merch, get gig tickets and more from Mad Apple Circus." />
-  <meta property="og:image" content="https://madapplecircus.com/assets/background_colour.png" />
+  <meta property="og:image" content="https://madapplecircus.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mad Apple Circus" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://madapplecircus.com" />
 
@@ -26,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mad Apple Circus – Bristol Ska Punk Band">
   <meta name="twitter:description" content="Official website for Mad Apple Circus - fuse ska, punk, hip-hop, jazz and Latin grooves. Explore music, tour dates, and merch from Bristol’s horn-fueled nine-piece.">
-  <meta name="twitter:image" content="https://madapplecircus.com/assets/background_colour.png">
+  <meta name="twitter:image" content="https://madapplecircus.com/assets/og-image.jpg">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -51,16 +54,14 @@
   <link rel="icon" href="favicon.ico"/>
 
   <!-- CSS & Fonts -->
+  <link rel="preload" href="assets/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
 </head>
 
 <body>
   
-  <h1>Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
-  <div id="cookie-banner" class="cookie-banner">
+  <h1 class="sr-only">Mad Apple Circus Official Site – Bristol Ska Punk Band</h1>
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie choice">
     <p>WE'D LIKE TO USE ANALYTICS COOKIES TO SEE HOW OUR WEBSITE IS USED. IS THAT OK? <a href="privacy.html" target="_blank">PRIVACY POLICY</a>.</p>
     <div class="cookie-buttons">
       <button type="button" id="cookie-decline">DECLINE</button>
@@ -92,6 +93,7 @@
         id="burger"
         aria-label="Toggle navigation"
         aria-expanded="false"
+        aria-controls="sidenav"
       >
         <span></span>
         <span></span>
@@ -99,23 +101,40 @@
       </button>
 
       <nav class="sidenav" id="sidenav" aria-label="Main navigation">
-        <a href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="About">ABOUT</a>
-        <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Shop">SHOP</a>
-        <a href="https://www.bandsintown.com/a/1832686-mad-apple-circus" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Gigs">LIVE</a>
-        <a href="#contact" class="nav-btn" aria-label="Contact">CONTACT</a>
-        <a href="https://drive.google.com/drive/folders/13aPnZFwx2WCW-zkEswuK5mXarilvHSM2" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Downloads">DOWNLOADS</a>
+        <a href="assets/MAD_APPLE_CIRCUS_PRESS_PACK_2026.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn">ABOUT</a>
+        <a href="https://madapplecircus.myshopify.com" target="_blank" rel="noopener noreferrer" class="nav-btn">SHOP</a>
+        <a href="#gigs" class="nav-btn">GIGS</a>
+        <a href="#contact" class="nav-btn">CONTACT</a>
+        <a href="https://drive.google.com/drive/folders/13aPnZFwx2WCW-zkEswuK5mXarilvHSM2" target="_blank" rel="noopener noreferrer" class="nav-btn">DOWNLOADS</a>
+        <a href="privacy.html" class="nav-small">PRIVACY POLICY</a>
+        <a href="#cookie-settings" class="nav-small">COOKIE SETTINGS</a>
       </nav>
     </div>
   </div>
 
-  <div class="section bwbg hidden" id="contact" aria-label="Contact Form Section">
+  <div class="section bwbg hidden" id="gigs" role="region" aria-labelledby="gigs-title">
+    <div class="overlay">
+      <div class="gigs-wrapper">
+        <h2 id="gigs-title" tabindex="-1">UPCOMING GIGS</h2>
+        <ul id="gigs-list" class="gigs-list"></ul>
+        <p id="gigs-status" class="gigs-status" role="status"></p>
+        <a href="https://www.bandsintown.com/a/1832686-mad-apple-circus" target="_blank" rel="noopener noreferrer" class="gigs-link">SEE ALL DATES ON BANDSINTOWN</a>
+        <button type="button" class="cancel-btn" data-close="gigs">BACK TO HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section bwbg hidden" id="contact" role="region" aria-labelledby="contact-title">
     <div class="overlay">
       <div class="form-wrapper">
-        <h2>CONTACT / BOOKING FOR MAD APPLE CIRCUS</h2>
+        <h2 id="contact-title" tabindex="-1">CONTACT / BOOKING FOR MAD APPLE CIRCUS</h2>
         <form id="contact-form">
-          <input type="text" name="name" id="contact-name" placeholder="Your name" autocomplete="name" required maxlength="100" />
-          <input type="email" name="email" id="contact-email" placeholder="Your email" autocomplete="email" required maxlength="254" />
-          <textarea name="message" id="contact-message" rows="4" placeholder="Your message" required minlength="10" maxlength="5000"></textarea>
+          <label for="contact-name">YOUR NAME</label>
+          <input type="text" name="name" id="contact-name" autocomplete="name" required maxlength="100" />
+          <label for="contact-email">YOUR EMAIL</label>
+          <input type="email" name="email" id="contact-email" autocomplete="email" required maxlength="254" />
+          <label for="contact-message">YOUR MESSAGE</label>
+          <textarea name="message" id="contact-message" rows="4" required minlength="10" maxlength="5000"></textarea>
           <!-- Hidden trap field: people never see it, bots fill it in -->
           <input type="text" name="mac_leave_blank" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div id="contact-captcha"></div>
@@ -127,27 +146,27 @@
     </div>
   </div>
 
-  <div class="section bwbg hidden modal" id="thank-you-modal" aria-label="Thank You Modal">
-    <img src="assets/bird.png" alt="Mad Apple Circus Bird" class="bird-img" width="130" height="150" loading="lazy">
-    <h2>THANK YOU!</h2>
+  <div class="section bwbg hidden modal" id="thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="thank-you-title">
+    <img src="assets/bird.png" alt="" class="bird-img" width="130" height="150" loading="lazy">
+    <h2 id="thank-you-title" tabindex="-1">THANK YOU!</h2>
     <p>YOUR MESSAGE HAS BEEN SENT. WE'LL GET BACK TO YOU AS SOON AS WE CAN.</p>
     <button type="button" class="submit" data-close="thank-you-modal">BACK TO HOME</button>
   </div>
 
   <footer>
-    <a href="https://open.spotify.com/artist/7MN4FW4FDjVRTAhpIb3iAS" target="_blank" aria-label="Spotify">
+    <a href="https://open.spotify.com/artist/7MN4FW4FDjVRTAhpIb3iAS" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
       <img src="assets/spotify-icon.svg" alt="Spotify" width="36" height="36" class="social-icon" />
     </a>
-    <a href="https://music.apple.com/gb/artist/mad-apple-circus/493374911" target="_blank" aria-label="Apple Music">
+    <a href="https://music.apple.com/gb/artist/mad-apple-circus/493374911" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">
       <img src="assets/applemusic-icon.svg" alt="Apple Music" width="36" height="36" class="social-icon" />
     </a>
-    <a href="https://www.youtube.com/@madapplecircus/videos" target="_blank" aria-label="YouTube">
+    <a href="https://www.youtube.com/@madapplecircus/videos" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
       <img src="assets/youtube-icon.svg" alt="YouTube" width="36" height="36" class="social-icon" />
     </a>
-    <a href="https://instagram.com/madapplecircus" target="_blank" aria-label="Instagram">
+    <a href="https://instagram.com/madapplecircus" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <img src="assets/instagram-icon.svg" alt="Instagram" width="36" height="36" class="social-icon" />
     </a>
-    <a href="https://facebook.com/madapplecircus" target="_blank" aria-label="Facebook">
+    <a href="https://facebook.com/madapplecircus" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
       <img src="assets/facebook-icon.svg" alt="Facebook" width="36" height="36" class="social-icon" />
     </a>
   </footer>
