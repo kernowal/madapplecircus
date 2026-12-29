@@ -64,6 +64,8 @@ Pushing or merging to `master` builds the site and puts it live (`.github/workfl
 
 Edit the source files, not `dist/`, which is rebuilt each time and isn't saved in Git.
 
+GitHub also checks every Monday for broken links (`.github/workflows/link-check.yml`). It switches this off after 60 days without any changes to the repository. To switch it back on, open Actions > Link Check and press "Enable workflow".
+
 ## Gigs
 
 The gig list comes from Bandsintown, through the same Cloudflare Worker as the contact form (`/gigs`). Add or change gigs in Bandsintown for Artists and the site updates within about 15 minutes.
