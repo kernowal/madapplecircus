@@ -103,6 +103,11 @@ button {
   background: rgba(0, 0, 0, 0.6);
 }
 
+/* Darker than the homepage, so the gigs and form stand out */
+.bwbg .overlay {
+  background: var(--shade);
+}
+
 .mac-logo {
   width: 450px;
   height: 450px;

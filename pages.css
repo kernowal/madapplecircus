@@ -20,18 +20,19 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* The photo behind every page, darkened like the Gigs and Contact panels */
-body::before {
+/* The photo behind these pages, the same as on Gigs and Contact.
+   About stays plain black, because it is full of photos and see-through artwork */
+body:not(.about)::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('assets/background-bw-1920.webp') 50% 30% / cover no-repeat;
+  background: linear-gradient(var(--shade), var(--shade)), url('assets/background-bw-1920.webp') 50% 30% / cover no-repeat;
 }
 
 @media (max-width: 786px) {
-  body::before {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('assets/background-bw-1000.webp');
+  body:not(.about)::before {
+    background-image: linear-gradient(var(--shade), var(--shade)), url('assets/background-bw-1000.webp');
   }
 }
 
