@@ -2,7 +2,7 @@ const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbykaB4Bjp5bvaU
 // Filters out stray internet traffic. Public, so it must match AUTH_KEY in the Apps Script but isn't a secret.
 const CONTACT_AUTH_KEY = "5d4900c6b40444859cd06e71d1aee32f";
 // Cloudflare Turnstile site key (public). The CAPTCHA is switched off while this is empty.
-const TURNSTILE_SITE_KEY = "";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAF_4dtdt886ekrfu";
 
 /* ---------- Sections ---------- */
 const sections = document.querySelectorAll(".section");
